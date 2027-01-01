@@ -1,0 +1,15 @@
+# 开源自检例外基线
+# 格式：规则ID | 路径通配（留空=整条规则） | 理由
+# 每条豁免须在发布前复核，理由不得包含敏感信息。
+
+# 仅占位符模板，不含真实凭据；SEC-12 按 .env* 文件名匹配
+SEC-12 | .env.example | 环境变量占位模板，仅示例值，非真实凭据
+
+# Vue 模板中 v-model:password 双向绑定，非明文口令
+SEC-07 | src/views/app-login.vue | v-model:password 双向绑定，非明文口令
+SEC-07 | src/views/login.vue | v-model:password 双向绑定，非明文口令
+SEC-07 | src/views/preview-android.vue | v-model:password 双向绑定，非明文口令
+SEC-07 | src/views/preview-web.vue | v-model:password 双向绑定，非明文口令
+
+# 根 LICENSE 已声明 MIT，逐文件 SPDX 头留待后续统一补充
+LIC-06 | | 根 LICENSE 已声明 MIT，逐文件 SPDX 头留待后续统一补充

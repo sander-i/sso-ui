@@ -1,0 +1,883 @@
+/* =============================================================================
+ * 首页科技风主题 —— CSS Modules
+ * 设计语汇：深空渐变底 + 细网格 + 光晕 + 玻璃拟态卡片 + 青色高亮。
+ * 所有颜色先落到 --sso-tech-* 语义令牌，再映射到全局主题变量与 Element Plus
+ * 变量（变量在 .homeContainer 上覆盖，随 DOM 继承到首页内所有组件）。
+ * 四套主题（浅色 / 深色 / 国庆 / 中秋）分别覆盖令牌，保证文字对比度。
+ * ============================================================================= */
+
+/* ------------------------------ 令牌：日间科技风 ------------------------------ */
+.homeContainer {
+  /* 背景与光晕 */
+  --sso-tech-bg-base: #eef4fd;
+  --sso-tech-bg: linear-gradient(160deg, #eef4fd 0%, #e4edfa 46%, #dbe8f7 100%);
+  --sso-tech-glow-1: rgba(37, 99, 235, 0.16);
+  --sso-tech-glow-2: rgba(6, 148, 176, 0.14);
+  --sso-tech-grid: rgba(29, 78, 148, 0.075);
+
+  /* 顶栏 */
+  --sso-tech-header: rgba(255, 255, 255, 0.78);
+  --sso-tech-header-border: rgba(29, 78, 148, 0.14);
+
+  /* 面板（玻璃拟态） */
+  --sso-tech-panel: rgba(255, 255, 255, 0.82);
+  --sso-tech-panel-solid: #ffffff;
+  --sso-tech-panel-border: rgba(29, 78, 148, 0.16);
+  --sso-tech-panel-hover-border: rgba(23, 105, 224, 0.42);
+
+  /* 文字：主文字 #0f2035 对 #eef4fd 对比度约 13:1，次文字约 6.5:1 */
+  --sso-tech-text: #0f2035;
+  --sso-tech-text-2: #4b6079;
+  --sso-tech-accent: #1769e0;
+  --sso-tech-accent-2: #0e9fbc;
+
+  /* 阴影 / 焦点 */
+  --sso-tech-shadow: 0 10px 30px rgba(15, 45, 90, 0.10);
+  --sso-tech-shadow-hover: 0 18px 42px rgba(15, 45, 90, 0.18);
+  --sso-tech-ring: rgba(23, 105, 224, 0.32);
+  --sso-tech-fill: rgba(23, 105, 224, 0.07);
+
+  /* ---- 映射到全局主题变量（首页作用域内生效） ---- */
+  --bg-color: #eef4fd;
+  --header-bg-color: var(--sso-tech-header);
+  --card-bg-color: var(--sso-tech-panel);
+  --text-color: var(--sso-tech-text);
+  --text-secondary-color: var(--sso-tech-text-2);
+  --border-color: var(--sso-tech-panel-border);
+  --shadow-color: rgba(15, 45, 90, 0.12);
+  --primary-color: var(--sso-tech-accent);
+
+  /* ---- 映射到 Element Plus 变量（组件与图表读取） ---- */
+  --el-color-primary: var(--sso-tech-accent);
+  --el-color-primary-light-3: #4a8be8;
+  --el-color-primary-light-5: #77a9ee;
+  --el-color-primary-light-7: #a8c6f4;
+  --el-color-primary-light-8: #c3d8f8;
+  --el-color-primary-light-9: rgba(23, 105, 224, 0.10);
+  --el-color-primary-dark-2: #1256b8;
+  --el-color-success-light-9: rgba(34, 160, 90, 0.12);
+  --el-color-warning-light-9: rgba(214, 138, 10, 0.14);
+  --el-color-danger-light-9: rgba(214, 62, 62, 0.12);
+  --el-color-info-light-9: rgba(23, 105, 224, 0.10);
+
+  --el-bg-color: var(--sso-tech-panel-solid);
+  --el-bg-color-page: #eef4fd;
+  --el-bg-color-overlay: var(--sso-tech-panel-solid);
+  --el-fill-color-blank: var(--sso-tech-panel-solid);
+  --el-fill-color-light: var(--sso-tech-fill);
+  --el-fill-color-lighter: rgba(23, 105, 224, 0.04);
+  --el-card-bg-color: var(--sso-tech-panel-solid);
+  --el-text-color-primary: var(--sso-tech-text);
+  --el-text-color-regular: #22384f;
+  --el-text-color-secondary: var(--sso-tech-text-2);
+  --el-text-color-placeholder: #556879;
+  --el-text-color-disabled: #5d6f86;
+  --el-border-color: var(--sso-tech-panel-border);
+  --el-border-color-light: var(--sso-tech-panel-border);
+  --el-border-color-lighter: var(--sso-tech-panel-border);
+  --el-border-color-extra-light: rgba(29, 78, 148, 0.09);
+  --el-box-shadow-light: var(--sso-tech-shadow);
+  --el-mask-color: rgba(238, 244, 253, 0.72);
+  --el-mask-color-extra-light: rgba(238, 244, 253, 0.4);
+
+  /* ---- Dashboard 双分辨率档位令牌（1080P 基准） ---- */
+  --dash-gap: 16px;
+  --dash-font-base: 14px;
+  --dash-font-title: 15px;
+  --dash-icon: 52px;
+  --dash-metric-font: 28px;
+  --dash-card-pad-y: 20px;
+  --dash-card-pad-x: 18px;
+  --dash-card-head-y: 14px;
+  --dash-card-head-x: 20px;
+  --dash-chart-font: 12px;
+  --dash-tile-min: 180px;
+  --dash-max-width: 1920px;
+
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sso-tech-bg-base);
+  background-image: var(--sso-tech-bg);
+  color: var(--sso-tech-text);
+}
+
+/* ------------------------------ 2K 扩展档位 ------------------------------ */
+@media (min-width: 2560px) {
+  .homeContainer {
+    --dash-gap: 24px;
+    --dash-font-base: 16px;
+    --dash-font-title: 17px;
+    --dash-icon: 60px;
+    --dash-metric-font: 34px;
+    --dash-card-pad-y: 24px;
+    --dash-card-pad-x: 22px;
+    --dash-card-head-y: 18px;
+    --dash-card-head-x: 24px;
+    --dash-chart-font: 14px;
+    --dash-tile-min: 220px;
+    --dash-max-width: 2560px;
+  }
+}
+
+/* ------------------------------ 夜间科技风 ------------------------------ */
+:global(:root[data-theme="dark"]) .homeContainer {
+  --sso-tech-bg-base: #071120;
+  --sso-tech-bg: linear-gradient(160deg, #050b17 0%, #081426 46%, #0a1a30 100%);
+  --sso-tech-glow-1: rgba(34, 118, 255, 0.26);
+  --sso-tech-glow-2: rgba(34, 211, 238, 0.18);
+  --sso-tech-grid: rgba(56, 189, 248, 0.09);
+
+  --sso-tech-header: rgba(8, 18, 34, 0.82);
+  --sso-tech-header-border: rgba(56, 189, 248, 0.22);
+
+  --sso-tech-panel: rgba(12, 26, 48, 0.72);
+  --sso-tech-panel-solid: #0d1a2f;
+  --sso-tech-panel-border: rgba(56, 189, 248, 0.22);
+  --sso-tech-panel-hover-border: rgba(34, 211, 238, 0.55);
+
+  --sso-tech-text: #e8f1ff;
+  --sso-tech-text-2: #9db3d1;
+  --sso-tech-accent: #22d3ee;
+  --sso-tech-accent-2: #38bdf8;
+
+  --sso-tech-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --sso-tech-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.58);
+  --sso-tech-ring: rgba(34, 211, 238, 0.38);
+  --sso-tech-fill: rgba(56, 189, 248, 0.10);
+
+  --bg-color: #071120;
+  --header-bg-color: var(--sso-tech-header);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+
+  --el-color-primary-light-3: #4bdcf0;
+  --el-color-primary-light-5: #7ae7f5;
+  --el-color-primary-light-7: #a9f0f9;
+  --el-color-primary-light-8: #c6f5fb;
+  --el-color-primary-light-9: rgba(34, 211, 238, 0.12);
+  --el-color-primary-dark-2: #1aa7bd;
+  --el-bg-color: var(--sso-tech-panel-solid);
+  --el-bg-color-page: #071120;
+  --el-bg-color-overlay: #0f2038;
+  --el-fill-color-blank: var(--sso-tech-panel-solid);
+  --el-fill-color-light: var(--sso-tech-fill);
+  --el-fill-color-lighter: rgba(56, 189, 248, 0.06);
+  --el-text-color-regular: #cfdeef;
+  --el-text-color-placeholder: #93a9c7;
+  --el-text-color-disabled: #8fa5c2;
+  --el-border-color-extra-light: rgba(56, 189, 248, 0.12);
+  --el-box-shadow-light: var(--sso-tech-shadow);
+  --el-mask-color: rgba(5, 11, 23, 0.78);
+  --el-mask-color-extra-light: rgba(5, 11, 23, 0.45);
+}
+
+/* ------------------------------ 国庆主题（暖色科技风） ------------------------------ */
+:global(:root[data-skin="national-day"][data-theme="light"]) .homeContainer {
+  --sso-tech-bg-base: #fff7f3;
+  --sso-tech-bg: linear-gradient(160deg, #fff7f3 0%, #ffece4 46%, #ffded2 100%);
+  --sso-tech-glow-1: rgba(229, 72, 42, 0.18);
+  --sso-tech-glow-2: rgba(245, 160, 64, 0.18);
+  --sso-tech-grid: rgba(168, 52, 32, 0.075);
+
+  --sso-tech-header: rgba(255, 255, 255, 0.80);
+  --sso-tech-header-border: rgba(168, 52, 32, 0.16);
+
+  --sso-tech-panel: rgba(255, 255, 255, 0.86);
+  --sso-tech-panel-solid: #fffaf8;
+  --sso-tech-panel-border: rgba(168, 52, 32, 0.18);
+  --sso-tech-panel-hover-border: rgba(229, 72, 42, 0.50);
+
+  --sso-tech-text: #2a1512;
+  --sso-tech-text-2: #6b443c;
+  --sso-tech-accent: #c8321a;
+  --sso-tech-accent-2: #e08a1e;
+
+  --sso-tech-shadow: 0 10px 30px rgba(120, 32, 14, 0.12);
+  --sso-tech-shadow-hover: 0 18px 42px rgba(120, 32, 14, 0.20);
+  --sso-tech-ring: rgba(217, 58, 30, 0.34);
+  --sso-tech-fill: rgba(217, 58, 30, 0.08);
+
+  --bg-color: #fff7f3;
+  --shadow-color: rgba(120, 32, 14, 0.16);
+
+  --el-color-primary: var(--sso-tech-accent);
+  --el-color-primary-light-3: #e56a52;
+  --el-color-primary-light-5: #ef9381;
+  --el-color-primary-light-7: #f7bdb0;
+  --el-color-primary-light-8: #fad3ca;
+  --el-color-primary-light-9: rgba(217, 58, 30, 0.10);
+  --el-color-primary-dark-2: #b02c14;
+  --el-bg-color: var(--sso-tech-panel-solid);
+  --el-bg-color-page: #fff7f3;
+  --el-bg-color-overlay: var(--sso-tech-panel-solid);
+  --el-fill-color-blank: var(--sso-tech-panel-solid);
+  --el-fill-color-light: var(--sso-tech-fill);
+  --el-fill-color-lighter: rgba(217, 58, 30, 0.05);
+  --el-text-color-primary: var(--sso-tech-text);
+  --el-text-color-regular: #3a1f19;
+  --el-text-color-secondary: var(--sso-tech-text-2);
+  --el-border-color: var(--sso-tech-panel-border);
+  --el-border-color-light: var(--sso-tech-panel-border);
+  --el-border-color-lighter: var(--sso-tech-panel-border);
+  --el-border-color-extra-light: rgba(168, 52, 32, 0.10);
+  --el-box-shadow-light: var(--sso-tech-shadow);
+  --el-mask-color: rgba(255, 247, 243, 0.75);
+  --el-mask-color-extra-light: rgba(255, 247, 243, 0.42);
+}
+
+/* ------------------------------ 中秋主题（暗夜金） ------------------------------ */
+:global(:root[data-skin="mid-autumn"][data-theme="light"]) .homeContainer {
+  --sso-tech-bg-base: #fdf8ee;
+  --sso-tech-bg: linear-gradient(160deg, #fdf8ee 0%, #f9efd9 46%, #f3e4c4 100%);
+  --sso-tech-glow-1: rgba(176, 132, 42, 0.16);
+  --sso-tech-glow-2: rgba(217, 164, 65, 0.16);
+  --sso-tech-grid: rgba(150, 110, 30, 0.075);
+
+  --sso-tech-header: rgba(255, 252, 244, 0.82);
+  --sso-tech-header-border: rgba(150, 110, 30, 0.18);
+
+  --sso-tech-panel: rgba(255, 252, 244, 0.88);
+  --sso-tech-panel-solid: #fffcf4;
+  --sso-tech-panel-border: rgba(150, 110, 30, 0.20);
+  --sso-tech-panel-hover-border: rgba(176, 132, 42, 0.46);
+
+  --sso-tech-text: #33280f;
+  --sso-tech-text-2: #6f5c33;
+  --sso-tech-accent: #b0842a;
+  --sso-tech-accent-2: #d9a441;
+
+  --sso-tech-shadow: 0 10px 30px rgba(120, 92, 20, 0.12);
+  --sso-tech-shadow-hover: 0 18px 42px rgba(120, 92, 20, 0.20);
+  --sso-tech-ring: rgba(176, 132, 42, 0.32);
+  --sso-tech-fill: rgba(176, 132, 42, 0.08);
+}
+
+.homeElContainer {
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------ 顶栏：玻璃条 + 底部光带 ------------------------------ */
+.homeContainer .homeHeader {
+  height: 64px;
+  padding: 0;
+  background: var(--sso-tech-header);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  border-bottom: 1px solid var(--sso-tech-header-border);
+  box-shadow: var(--sso-tech-shadow);
+  position: relative;
+  z-index: 10;
+}
+
+.homeContainer .homeHeader::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sso-tech-accent-2), var(--sso-tech-accent), transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.headerContent {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 1.8vw, 40px);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerLogo {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 8px var(--sso-tech-ring));
+}
+
+.headerTitle {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--sso-tech-text);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.userTrigger {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ------------------------------ 主区域：网格 + 光晕 ------------------------------ */
+.homeContainer .homeMain {
+  position: relative;
+  padding: var(--dash-gap);
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--sso-tech-bg-base);
+  background-image:
+    radial-gradient(1100px 520px at 12% -12%, var(--sso-tech-glow-1), transparent 70%),
+    radial-gradient(900px 480px at 92% 2%, var(--sso-tech-glow-2), transparent 72%),
+    linear-gradient(var(--sso-tech-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sso-tech-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  overflow: auto;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: var(--dash-max-width, 1920px);
+  margin: 0 auto;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dash-gap);
+}
+
+/* ------------------------------ 卡片（玻璃拟态） ------------------------------ */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(16px, 1.4vw, 28px);
+  margin-bottom: 20px;
+}
+
+.featureCard,
+.clientsCard,
+.statsCard {
+  position: relative;
+  border-radius: 14px;
+  background: var(--sso-tech-panel);
+  border: 1px solid var(--sso-tech-panel-border);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: var(--sso-tech-shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.featureCard::before,
+.clientsCard::before,
+.statsCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sso-tech-accent), var(--sso-tech-accent-2), transparent);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.featureCard:hover,
+.clientsCard:hover,
+.statsCard:hover {
+  border-color: var(--sso-tech-panel-hover-border);
+  box-shadow: var(--sso-tech-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.featureCard :global(.el-card__body),
+.clientsCard :global(.el-card__body),
+.statsCard :global(.el-card__body) {
+  padding: clamp(18px, 1.6vw, 28px);
+  background: transparent;
+}
+
+.featureBody {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.featureIcon,
+.statIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--sso-tech-accent);
+  background: var(--sso-tech-fill);
+  border: 1px solid var(--sso-tech-panel-border);
+  box-shadow: inset 0 0 14px var(--sso-tech-glow-1);
+}
+
+.featureTitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sso-tech-text);
+}
+
+.featureDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sso-tech-text-2);
+}
+
+/* ------------------------------ 已接入应用 ------------------------------ */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sso-tech-text);
+}
+
+.clientList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clientRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--sso-tech-panel-border);
+}
+
+.clientRow:last-child {
+  border-bottom: none;
+}
+
+.clientInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.clientName {
+  font-size: 15px;
+  color: var(--sso-tech-text);
+}
+
+.clientId {
+  font-size: 13px;
+  color: var(--sso-tech-text-2);
+  font-family: Consolas, Monaco, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clientsEmpty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--sso-tech-text-2);
+}
+
+/* ------------------------------ 登录概览看板 ------------------------------ */
+.statsSub {
+  font-size: 13px;
+  color: var(--sso-tech-text-2);
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+}
+
+.statMeta {
+  min-width: 0;
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sso-tech-text);
+}
+
+.statLabel {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--sso-tech-text-2);
+}
+
+/* ------------------------------ 首页内组件统一（玻璃化） ------------------------------ */
+.homeContainer :global(.el-card) {
+  background: var(--sso-tech-panel);
+  border-color: var(--sso-tech-panel-border);
+  color: var(--sso-tech-text);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.homeContainer :global(.el-card__header) {
+  background: transparent;
+  border-bottom-color: var(--sso-tech-panel-border);
+  color: var(--sso-tech-text);
+}
+
+.homeContainer :global(.el-card.is-always-shadow),
+.homeContainer :global(.el-card.is-hover-shadow:hover) {
+  box-shadow: var(--sso-tech-shadow);
+}
+
+.homeContainer :global(.el-tabs__item) {
+  color: var(--sso-tech-text-2);
+  transition: color 0.18s ease;
+}
+
+.homeContainer :global(.el-tabs__item.is-active),
+.homeContainer :global(.el-tabs__item:hover) {
+  color: var(--sso-tech-accent);
+}
+
+.homeContainer :global(.el-tabs__active-bar) {
+  background: linear-gradient(90deg, var(--sso-tech-accent), var(--sso-tech-accent-2));
+  box-shadow: 0 0 12px var(--sso-tech-ring);
+}
+
+.homeContainer :global(.el-empty__description),
+.homeContainer :global(.el-empty__description p) {
+  color: var(--sso-tech-text-2);
+}
+
+/* 深色主题滚动条 */
+:global(:root[data-theme="dark"]) .homeMain::-webkit-scrollbar,
+:global(:root[data-skin="mid-autumn"][data-theme="dark"]) .homeMain::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:global(:root[data-theme="dark"]) .homeMain::-webkit-scrollbar-thumb,
+:global(:root[data-skin="mid-autumn"][data-theme="dark"]) .homeMain::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.28);
+  border-radius: 6px;
+}
+
+:global(:root[data-theme="dark"]) .homeMain::-webkit-scrollbar-track,
+:global(:root[data-skin="mid-autumn"][data-theme="dark"]) .homeMain::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------ 可读性兜底：状态色 / 禁用态 ------------------------------ */
+/* el-color-info 参与「未接入」等次要标签配色，默认灰在浅底/深底都会掉到 3:1 以下 */
+.homeContainer { --el-color-info: #4a5a6e; }
+:global(:root[data-theme="dark"]) .homeContainer { --el-color-info: #a9bcd6; }
+:global(:root[data-skin="national-day"]) .homeContainer { --el-color-info: #6b3a30; }
+:global(:root[data-skin="mid-autumn"]) .homeContainer { --el-color-info: #c9b892; }
+
+.homeContainer :global(.el-button.is-disabled),
+.homeContainer :global(.el-button.is-disabled:hover),
+.homeContainer :global(.el-button.is-disabled:focus) {
+  color: var(--el-text-color-disabled);
+  border-color: var(--sso-tech-panel-border);
+  background-color: var(--sso-tech-fill);
+  box-shadow: none;
+}
+
+/* 输入类占位文字统一走已提亮的 --el-text-color-placeholder */
+.homeContainer :global(.el-input__inner::placeholder),
+.homeContainer :global(.el-textarea__inner::placeholder) {
+  color: var(--el-text-color-placeholder);
+}
+
+.homeContainer :global(.el-select__placeholder.is-transparent) {
+  color: var(--el-text-color-placeholder);
+}
+
+/* ---------- 皮肤 × 深色：覆盖面板与文字，避免落到默认深色 ---------- */
+:global(:root[data-skin="national-day"][data-theme="dark"]) .homeContainer {
+  --sso-tech-bg-base: #1a0a08;
+  --sso-tech-bg: linear-gradient(160deg, #170605 0%, #24100c 46%, #2e1710 100%);
+  --sso-tech-glow-1: rgba(255, 107, 74, 0.24);
+  --sso-tech-glow-2: rgba(255, 200, 97, 0.20);
+  --sso-tech-grid: rgba(255, 190, 90, 0.075);
+  --sso-tech-header: rgba(26, 10, 8, 0.84);
+  --sso-tech-header-border: rgba(255, 190, 90, 0.22);
+  --sso-tech-panel: rgba(46, 14, 10, 0.74);
+  --sso-tech-panel-solid: #2e0e0a;
+  --sso-tech-panel-border: rgba(255, 190, 90, 0.22);
+  --sso-tech-panel-hover-border: rgba(255, 200, 110, 0.55);
+  --sso-tech-text: #ffe9dc;
+  --sso-tech-text-2: #d9a893;
+  --sso-tech-accent: #ff6b4a;
+  --sso-tech-accent-2: #ffc861;
+  --sso-tech-shadow: 0 12px 34px rgba(0, 0, 0, 0.52);
+  --sso-tech-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.62);
+  --sso-tech-ring: rgba(255, 107, 74, 0.36);
+  --sso-tech-fill: rgba(255, 190, 90, 0.10);
+}
+
+:global(:root[data-skin="mid-autumn"][data-theme="dark"]) .homeContainer {
+  --sso-tech-bg-base: #0a1024;
+  --sso-tech-bg: linear-gradient(160deg, #080d1e 0%, #101832 46%, #18203e 100%);
+  --sso-tech-glow-1: rgba(140, 165, 255, 0.22);
+  --sso-tech-glow-2: rgba(255, 217, 138, 0.18);
+  --sso-tech-grid: rgba(190, 205, 255, 0.075);
+  --sso-tech-header: rgba(10, 16, 36, 0.84);
+  --sso-tech-header-border: rgba(190, 205, 255, 0.20);
+  --sso-tech-panel: rgba(18, 26, 52, 0.74);
+  --sso-tech-panel-solid: #121a34;
+  --sso-tech-panel-border: rgba(190, 205, 255, 0.20);
+  --sso-tech-panel-hover-border: rgba(214, 226, 255, 0.46);
+  --sso-tech-text: #eef2ff;
+  --sso-tech-text-2: #b4c0e0;
+  --sso-tech-accent: #c9d8ff;
+  --sso-tech-accent-2: #ffd98a;
+  --sso-tech-shadow: 0 12px 34px rgba(0, 0, 0, 0.52);
+  --sso-tech-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.62);
+  --sso-tech-ring: rgba(201, 216, 255, 0.34);
+  --sso-tech-fill: rgba(190, 205, 255, 0.10);
+}
+
+:global(:root[data-skin="spring-festival"][data-theme="light"]) .homeContainer {
+  --sso-tech-bg-base: #fff4f0;
+  --sso-tech-bg: linear-gradient(160deg, #fff4f0 0%, #ffe8e0 46%, #ffd8cc 100%);
+  --sso-tech-glow-1: rgba(200, 50, 30, 0.18);
+  --sso-tech-glow-2: rgba(232, 178, 58, 0.18);
+  --sso-tech-grid: rgba(168, 52, 32, 0.075);
+  --sso-tech-header: rgba(255, 255, 255, 0.80);
+  --sso-tech-header-border: rgba(168, 52, 32, 0.16);
+  --sso-tech-panel: rgba(255, 255, 255, 0.86);
+  --sso-tech-panel-solid: #fff8f4;
+  --sso-tech-panel-border: rgba(168, 52, 32, 0.18);
+  --sso-tech-panel-hover-border: rgba(212, 50, 36, 0.50);
+  --sso-tech-text: #3a120d;
+  --sso-tech-text-2: #7d3a30;
+  --sso-tech-accent: #c8321e;
+  --sso-tech-accent-2: #e8b23a;
+  --sso-tech-shadow: 0 10px 30px rgba(120, 32, 14, 0.12);
+  --sso-tech-shadow-hover: 0 18px 42px rgba(120, 32, 14, 0.20);
+  --sso-tech-ring: rgba(200, 50, 30, 0.32);
+  --sso-tech-fill: rgba(200, 50, 30, 0.08);
+}
+
+:global(:root[data-skin="spring-festival"][data-theme="dark"]) .homeContainer {
+  --sso-tech-bg-base: #17060a;
+  --sso-tech-bg: linear-gradient(160deg, #140508 0%, #210a10 46%, #2c0f16 100%);
+  --sso-tech-glow-1: rgba(255, 120, 90, 0.24);
+  --sso-tech-glow-2: rgba(255, 207, 107, 0.20);
+  --sso-tech-grid: rgba(255, 160, 130, 0.075);
+  --sso-tech-header: rgba(23, 6, 10, 0.84);
+  --sso-tech-header-border: rgba(255, 160, 130, 0.22);
+  --sso-tech-panel: rgba(44, 12, 18, 0.76);
+  --sso-tech-panel-solid: #2c0c12;
+  --sso-tech-panel-border: rgba(255, 160, 130, 0.22);
+  --sso-tech-panel-hover-border: rgba(255, 179, 160, 0.50);
+  --sso-tech-text: #ffe7e0;
+  --sso-tech-text-2: #dba79c;
+  --sso-tech-accent: #ffb3a0;
+  --sso-tech-accent-2: #ffcf6b;
+  --sso-tech-shadow: 0 12px 34px rgba(0, 0, 0, 0.52);
+  --sso-tech-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.62);
+  --sso-tech-ring: rgba(255, 179, 160, 0.34);
+  --sso-tech-fill: rgba(255, 160, 130, 0.10);
+}
+
+/* ------------------------------ 仪表盘分区（原 dashboard.module.css） ------------------------------ */
+.dashSection {
+  margin-top: 0;
+  padding: 4px var(--dash-card-head-x) var(--dash-card-head-x);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dash-gap);
+  background: var(--sso-tech-panel, var(--el-bg-color));
+  border: 1px solid var(--sso-tech-panel-border, var(--el-border-color-lighter));
+  border-radius: 14px;
+  box-shadow: var(--sso-tech-shadow, 0 2px 12px rgba(0, 0, 0, 0.06));
+}
+
+:global(:root[data-theme="dark"]) .dashSection,
+:global(:root[data-skin="mid-autumn"]) .dashSection {
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.dashRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--dash-gap);
+  height: 100%;
+  min-height: 0;
+}
+
+/* 概览：4 张主卡在上，两张趋势图占满剩余高度，避免下方大片空白 */
+.dashOverview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dash-gap);
+  height: 100%;
+  min-height: 0;
+}
+
+.dashOverview > :first-child {
+  flex: 0 0 auto;
+}
+
+.dashOverview > .dashRow {
+  flex: 1;
+  min-height: 220px;
+}
+
+@media (max-width: 900px) {
+  .dashRow { grid-template-columns: 1fr; }
+}
+
+/* Tab 栏：Tab 占满宽度，刷新按钮与 Tab 同级靠右 */
+/* Tab 栏：刷新按钮绝对定位浮在右上角，不参与 flex 布局，
+   否则它会占据自身宽度、把所有 Tab 内容右侧挤出一道空隙 */
+.tabsBar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.tabsFlex {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 给绝对定位的刷新按钮让出右侧空间，避免盖住最后一个 Tab 标题 */
+.tabsFlex :global(.el-tabs__header) {
+  padding-right: 104px;
+}
+
+/* 与 .el-tabs__item 的 44px 行高对齐 */
+.refreshBtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  z-index: 2;
+}
+
+/* 会话 Tab：两张图左右并排。窄屏（<1280px）退化为上下堆叠，
+   否则两张图的 x 轴都会被压到不可读 */
+.dashStack {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--dash-gap);
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 1280px) {
+  .dashStack {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(280px, 3fr) minmax(210px, 2fr);
+    overflow-y: auto;
+  }
+}
+
+.dashStackMain {
+  min-width: 0;
+  min-height: 0;
+}
+
+.dashStackSub {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 甘特状态色（供 echarts series 通过 getComputedStyle 解析） */
+.dashSection {
+  --gantt-active: var(--el-color-success);
+  --gantt-logout: var(--el-color-info);
+  --gantt-expired: var(--el-color-warning);
+}
+
+/* Tab 头部美化 */
+.dashSection :global(.el-tabs__item) {
+  font-size: 15px;
+  height: 44px;
+  line-height: 44px;
+  color: var(--sso-tech-text-2, var(--el-text-color-secondary));
+}
+
+.dashSection :global(.el-tabs__item.is-active) {
+  font-weight: 600;
+  color: var(--sso-tech-accent, var(--el-color-primary));
+}
+
+.dashSection :global(.el-tabs__nav-wrap::after) {
+  height: 1px;
+  background-color: var(--sso-tech-panel-border, var(--el-border-color-lighter));
+}
+
+/* Tab 铺满剩余高度，内容区独立滚动，页面本身不滚动 */
+.dashSection :global(.el-tabs) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dashSection :global(.el-tabs__header) {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+}
+
+.dashSection :global(.el-tabs__content) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dashSection :global(.el-tab-pane) {
+  height: 100%;
+}
+
+.dashSection :global(.el-card) {
+  flex: 0 0 auto;
+}
+
+/* 平台导航可多达数十行：限高并内部滚动，禁止挤占 Tab 内容区 */
+/* dashSection 顶部只留 4px（让 Tab 靠上争取图表高度），导航卡作首个子元素会贴边；
+   补足外边距与左右 --dash-card-head-x 对齐，导航为空时不产生额外留白 */
+.dashSection :global(.navCard) {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 30%;
+  margin-top: calc(var(--dash-card-head-x) - 4px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashSection :global(.navCard .el-card__body) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}

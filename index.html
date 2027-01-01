@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>统一身份认证</title>
+    <script>
+        // 首帧防闪：只做不依赖三方库的粗判，精确节日由 themeStore 加载后修正
+        (function () {
+            var root = document.documentElement;
+            // 主题深链与 keystone 存储键：优先级 URL > keystone > sso-theme 时间逻辑
+            var q = typeof URLSearchParams === 'function' ? new URLSearchParams(location.search) : null;
+            var urlTheme = q && q.get('theme');
+            var stored = null;
+            try { stored = localStorage.getItem('ks-theme'); } catch (e0) { }
+            var forced = (urlTheme === 'light' || urlTheme === 'dark') ? urlTheme
+                : (stored === 'light' || stored === 'dark') ? stored : null;
+            try {
+                var sel = JSON.parse(localStorage.getItem('sso-theme') || '{"mode":"auto"}');
+                var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai';
+                var h = Number(new Intl.DateTimeFormat('en-GB', {
+                    timeZone: tz, hour: '2-digit', hour12: false, hourCycle: 'h23'
+                }).format(new Date()));
+                var base = (h >= 6 && h < 18) ? 'light' : 'dark';
+                var skin = 'default';
+                if (sel.mode === 'manual') {
+                    skin = sel.skin || 'default';
+                    base = sel.base || base;
+                }
+                if (forced === 'light' || forced === 'dark') base = forced;
+                root.dataset.theme = base;
+                root.dataset.skin = skin;
+                root.dataset.tz = tz;
+                var qs = q && q.get('skin'); if (qs) root.dataset.skin = qs;
+                var qd = q && q.get('density'); if (qd) root.dataset.density = qd;
+            } catch (e) {
+                var hour = new Date().getHours();
+                root.dataset.theme = (hour >= 6 && hour < 18) ? 'light' : 'dark';
+                if (forced === 'light' || forced === 'dark') root.dataset.theme = forced;
+                root.dataset.skin = 'default';
+            }
+        })();
+    </script>
+    <script src="/app-config.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{
+  // Node 侧配置（vite.config.ts 与 build/ 脚本）：只有这里引入 Node 全局类型，
+  // 避免 "node" 类型泄漏到浏览器源码。
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node"]
+  },
+  "include": [
+    "vite.config.ts",
+    "build/**/*.mjs"
+  ]
+}

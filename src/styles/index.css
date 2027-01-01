@@ -1,0 +1,385 @@
+/* 固定层顺序：base < utilities，未分层样式不再存在 */
+@layer theme, base, components, utilities;
+
+/* 构建封闭：Tailwind v4 默认扫描项目根（含 docs/），文档里的工具类/arbitrary 候选
+ * 会被写进产物，改变 CSS 哈希。
+ * 路径相对**本 CSS 文件所在目录**（src/styles/），故 docs 是 ../../docs 而非 ../docs。 */
+@source not "../../docs";
+
+/* 刻意不引入 preflight：避免冲掉 Element Plus 的基础样式 */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* keystone Tailwind 主题映射：theme.css 只含颜色 25 条 + 字体族 2 条，
+ * 必须在 tailwindcss 之后。尺寸刻度在同包的 theme-scale.css，本仓不引（见下方说明）。 */
+@import "@keystone/preset-tailwind/theme.css";
+
+@import "./tokens.css";
+/* EP 变量桥由 @keystone/adapter-element 提供，在 main.ts 里于 EP 之后引入。
+ * 此处曾有一份 M1 时期移植的本地副本，会覆盖包版本（包升级后不生效），已删除。 */
+
+/* 节日皮肤数据（纯数据，只写 --ds-*）：全部 --ds-* 皮肤值由这里负责，
+ * 项目 tokens.css 的皮肤块只写 keystone 未覆盖的私有项（玻璃表面 / 装饰光晕 /
+ * 次级色 / 登录图）。两套命名空间不相交，故先后顺序不影响取值。 */
+@import "@keystone/skins/skins.css";
+
+@import "./components.css" layer(components);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* keystone preset 的 theme.css 只含颜色 + 字体族；尺寸刻度在 theme-scale.css 里，
+   * 需显式引入才生效。本仓刻意不引 theme-scale.css：其 --spacing-* / --text-* 值与
+   * Tailwind 默认不同（--spacing-8: 64px vs 32px、--text-sm: .8125rem vs .875rem），
+   * 会位移 mt-8 / text-sm 等既有工具类。尺寸标尺的切换留待单独的一次性视觉升级。
+   *
+   * --font-mono 例外：theme.css 会把它映射到 --ds-font-mono（JetBrains Mono 优先栈），
+   * 为保 .font-mono 的像素不变，这里盖回 Tailwind 默认栈。 */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --color-surface: var(--sso-surface);
+  --color-surface-solid: var(--ds-color-surface);
+  --color-ink: var(--ds-color-text);
+  --color-muted: var(--ds-color-text-muted);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-2: var(--sso-accent-2);
+  --color-line: var(--ds-color-border);
+  --radius-card: var(--ds-radius-lg);
+  --font-sans: var(--ds-font-sans);
+}
+
+/* 约 20 行 reset，替代 preflight；必须在 base 层，否则会压过 utilities */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-base);
+    line-height: 1.5;
+    background: var(--ds-color-bg);
+    color: var(--ds-color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
+    margin: 0;
+  }
+
+  ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img, svg, video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--ds-color-accent);
+    text-decoration: none;
+  }
+}
+
+/* =============================================================================
+ * 登录表单（右栏）样式
+ * 必须放在未分层区域：components.css 整体在 @layer components 内，
+ * 而 Element Plus 与 index.css 的其余规则在层外，层外优先级更高，
+ * 写在层内会被 EP 的 .el-input__wrapper 默认值盖掉（实测输入框仍是 EP 灰底）。
+ * ============================================================================= */
+/* 登录标题：26px / 600，与输入框共用左侧锚线 */
+.sso-login-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ds-color-text);
+}
+
+@media (max-width: 900px) {
+  .sso-login-title {
+    font-size: 24px;
+  }
+}
+
+/* ── 登录表单（右栏）──────────────────────────────────────────
+ * 半透明卡片上重排表单：标题层级、输入框高度与圆角、按钮权重统一。
+ * 输入框用半透明白/深底 + 细描边，焦点态用 accent 描边 + 外环。 */
+
+.sso-login-form .el-form-item {
+  margin-bottom: 20px;
+}
+
+.sso-login-form .el-form-item:last-of-type {
+  margin-bottom: 0;
+}
+
+/* 输入框：44px 高、10px 圆角、半透明底（2026-12-09 宽松型：40 → 44px） */
+.sso-login-form .el-input__wrapper {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  opacity: var(--login-input-opacity, 1);
+}
+
+:root[data-theme="dark"] .sso-login-form .el-input__wrapper {
+  background: rgba(8, 14, 26, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 220, 0.30);
+}
+
+.sso-login-form .el-input__wrapper:hover {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.20);
+}
+
+:root[data-theme="dark"] .sso-login-form .el-input__wrapper:hover {
+  background: rgba(8, 14, 26, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 220, 0.40);
+}
+
+.sso-login-form .el-input__wrapper.is-focus {
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: inset 0 0 0 1px var(--ds-color-accent), 0 0 0 3px var(--ds-color-ring);
+}
+
+:root[data-theme="dark"] .sso-login-form .el-input__wrapper.is-focus {
+  background: rgba(8, 14, 26, 0.68);
+}
+
+.sso-login-form .el-input__inner {
+  height: 42px;
+  font-size: 14px;
+  color: var(--ds-color-text);
+}
+
+.sso-login-form .el-input__inner::placeholder {
+  color: var(--ds-color-text-muted);
+  opacity: 1;
+}
+
+/* 深色下占位符单独提亮：半透明底 + 照片透出时，纯 muted 色对比度只有 ~1.4:1。 */
+:root[data-theme="dark"] .sso-login-form .el-input__inner::placeholder {
+  color: rgba(214, 226, 240, 0.90);
+}
+
+/* 国庆深色：输入框沿用全局蓝灰会在夜空卡片上读成「掉进来的一块冷色玻璃」，
+ * 改成梅紫底 + 淡金边，与夜间卡片和金线票券统一（红色只留按钮与左栏） */
+:root[data-skin="national-day"][data-theme="dark"] .sso-login-form .el-input__wrapper {
+  background: rgba(46, 30, 52, .72);
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 110, .22);
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-login-form .el-input__wrapper:hover {
+  background: rgba(54, 36, 60, .80);
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 110, .34);
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-login-form .el-input__wrapper.is-focus {
+  background: rgba(60, 40, 66, .86);
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-login-form .el-input__inner::placeholder {
+  color: rgba(255, 226, 200, .78);
+}
+
+/* 春节深色：全局深色输入框是冷蓝近黑，压在暖褐红卡片上像两个黑洞；
+ * 改暖酒红底 + 淡金边，与灯笼暖光统一 */
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-login-form .el-input__wrapper {
+  background: rgba(74, 30, 22, .60);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 132, .24);
+}
+
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-login-form .el-input__wrapper:hover {
+  background: rgba(84, 36, 26, .70);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 132, .36);
+}
+
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-login-form .el-input__wrapper.is-focus {
+  background: rgba(92, 40, 28, .78);
+}
+
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-login-form .el-input__inner::placeholder {
+  color: rgba(255, 226, 194, .76);
+}
+
+/* 密码可见按钮与输入框右侧留白 */
+.sso-login-form .el-input__suffix {
+  color: var(--ds-color-text-subtle);
+}
+
+/* 提交按钮：44px、10px 圆角、accent 实底（2026-12-09 宽松型：40 → 44px） */
+.sso-login-submit,
+.sso-login-form .sso-login-field.el-button {
+  min-height: 44px;
+  margin-top: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--ds-color-accent) 70%, transparent);
+}
+
+.sso-login-submit:hover,
+.sso-login-form .sso-login-field.el-button:hover {
+  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--ds-color-accent) 80%, transparent);
+}
+
+/* 错误提示：压在半透明卡上，用实底避免与背景混色 */
+.sso-login-form .el-alert {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--ds-color-danger) 34%, transparent);
+  background: color-mix(in srgb, var(--ds-color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* 手机端：16px 字号避免 iOS 聚焦放大 */
+@media (max-width: 900px) {
+  .sso-login-form .el-input__inner {
+    font-size: 16px !important;
+  }
+
+  .sso-login-form .el-input__wrapper,
+  .sso-login-submit,
+  .sso-login-form .sso-login-field.el-button {
+    min-height: 50px;
+  }
+}
+
+/* 手机端不需要为「切换登录/注册 tab」预留固定高度：
+ * LoginShell 的 min-h-[31rem] 是为桌面左右分栏锁高，窄屏单栏会被它撑出大片空白。 */
+@media (max-width: 719px) {
+  .sso-login-card {
+    min-height: 0 !important;
+  }
+}
+
+.sso-brand-gradient {
+  background: linear-gradient(135deg, var(--ds-color-accent), var(--sso-accent-2));
+}
+
+.sso-focus-ring:focus-visible {
+  outline: 2px solid var(--ds-color-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms;
+    transition-duration: 1ms;
+  }
+}
+
+/* Element Plus 弹层跟随主题令牌（popper 传送到 body，不能写在组件内） */
+.sso-theme-popover.el-popover {
+  padding: 0;
+  border-color: var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.sso-theme-popover .el-popper__arrow::before {
+  border-color: var(--ds-color-border);
+  background: var(--ds-color-surface);
+}
+
+
+/* =============================================================================
+ * 移动端登录表单触控尺寸（未分层，优先级高于 Element Plus 默认样式）
+ * 桌面尺寸与圆角在 components.css 的「登录表单（右栏）」块统一定义；
+ * 这里只补手机端的额外放大与间距收紧，避免与那份规则打架。
+ * ============================================================================= */
+@media (max-width: 640px) {
+  .sso-login-form .el-form-item {
+    margin-bottom: 14px;
+  }
+
+  .sso-login-form .el-input {
+    --el-input-height: 50px;
+  }
+
+  .sso-login-form .el-input__wrapper,
+  .sso-login-field.el-button {
+    min-height: 50px;
+  }
+
+  .sso-login-form .el-input__inner {
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+/* =============================================================================
+ * 旧内核回退：容器查询不可用（Chromium < 105）时，含 cqi 的 clamp() 会整条失效，
+ * 卡片 padding 归零导致贴边。这里用 vw 近似替代（登录卡宽度约为视口宽度，
+ * 两者在移动端数值接近），保证低版本仍有合理的卡片内边距。
+ * 判据用 container-type 而非 cqi 单位：旧内核解析 cqi 时 @supports 结果不可靠。
+ * ============================================================================= */
+@supports not (container-type: inline-size) {
+  .sso-legacy-pad {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .sso-legacy-pad-y {
+    padding-top: 6vw;
+    padding-bottom: 6vw;
+  }
+}
+
+/* =============================================================================
+ * 旧内核（Chromium 78，不支持 clamp()）的移动端登录页留白回退。
+ * clamp() 需 Chrome 79+；旧内核会把整条 padding 声明判为无效 → 归零 → 卡片贴边。
+ * 这里用固定 rem 值兜底；现代浏览器因 clamp() 声明在后面（同为单类特异性，
+ * 源序靠后优先）不受影响。
+ * ============================================================================= */
+@supports not (padding: clamp(1rem, 5vw, 1.5rem)) {
+  .sso-shell-pad-mobile {
+    padding: 1.25rem;
+  }
+
+  .sso-section-pad-mobile {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* 兜底之二：不依赖特性检测。移动端宽度区间内直接用固定 rem 留白，
+ * 排在 clamp() 规则之后（同特异性，源序靠后优先），旧内核与现代浏览器都命中固定值，
+ * 现代浏览器视觉差异极小（1.25rem vs clamp(1.25rem,5vw,1.5rem) 在 360px 下几乎一致）。
+ */
+@media (max-width: 640px) {
+  .sso-shell-pad-mobile {
+    padding: 1.25rem;
+  }
+
+  .sso-section-pad-mobile {
+    padding: 1.5rem 1.25rem;
+  }
+}

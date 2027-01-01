@@ -1,0 +1,274 @@
+/* 项目私有令牌：keystone 不提供的部分（玻璃表面 / 装饰光晕 / 网格 / 次级色 / 登录图）。
+ * 通用颜色 / 间距 / 圆角 / 字号 / 阴影 / 动效 / z-index 由 @keystone/tokens 提供，
+ * 皮肤态的颜色与阴影由 @keystone/skins 提供；本文件只写两者都未覆盖的私有项。 */
+
+/* 浅色底色（默认） */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* 节日主题字体：标题用宋体，竖排标题用楷体；系统缺失时回落到 serif */
+  --sso-font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sso-font-script: "Kaiti SC", "STKaiti", "KaiTi", "楷体", var(--sso-font-display);
+  --sso-surface: rgba(255, 255, 255, .82);
+  --sso-glow-1: rgba(37, 99, 235, .16);
+  --sso-glow-2: rgba(6, 148, 176, .14);
+  --sso-grid: rgba(29, 78, 148, .075);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  /* 玻璃登录卡内的 accent 文字/按钮底色。卡片压在照片上，合成底色比 surface 深，
+   * 纯 accent 压上去只有 3.79（亮）/ 3.09（暗）。这里预算成 on-tint（纯色 76% + 正文色），
+   * 对卡片合成底是 5.09 / 4.62。必须在 :root 上算好：写在 .sso-login-card 里会自引用成环。 */
+  --sso-accent-on-glass: color-mix(in srgb, var(--ds-color-accent) 76%, var(--ds-color-text));
+  /* 票券再压一档（surface 38% 底）：14px 的「前往注册」「没有账号？」在这层玻璃上
+   * 用原始 accent / muted 只有 3.4–3.6:1。这里预先派生好，供 .sso-login-ticket 引用。
+   * 必须写在 :root：在消费元素里写 var(--ds-color-text-muted) 会自引用成环，实测取值为空。 */
+  --sso-accent-on-glass-deep: color-mix(in srgb, var(--sso-accent-on-glass) 66%, var(--ds-color-text));
+  --sso-muted-on-glass: color-mix(in srgb, var(--ds-color-text-muted) 66%, var(--ds-color-text));
+  --sso-accent-2: #0e9fbc;
+  /* 照片背景兜底图：light 默认 */
+  --login-bg-image: url('@/static/login/back/313661.jpg');
+  /* 左图遮罩透明度：light 默认。2026-11-29 下调，让背景照片透出左栏 */
+  --login-left-opacity-theme: 1;
+}
+
+/* 深色底色：换令牌，不加滤镜 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sso-surface: rgba(12, 26, 48, .72);
+  --sso-glow-1: rgba(34, 118, 255, .26);
+  --sso-glow-2: rgba(34, 211, 238, .18);
+  --sso-grid: rgba(56, 189, 248, .09);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  /* 同浅色块：玻璃卡内 accent / muted 的 on-tint 派生值 */
+  --sso-accent-on-glass: color-mix(in srgb, var(--ds-color-accent) 76%, var(--ds-color-text));
+  --sso-accent-on-glass-deep: color-mix(in srgb, var(--sso-accent-on-glass) 66%, var(--ds-color-text));
+  --sso-muted-on-glass: color-mix(in srgb, var(--ds-color-text-muted) 66%, var(--ds-color-text));
+  --sso-accent-2: #38bdf8;
+  /* 照片背景兜底图：dark 默认 */
+  --login-bg-image: url('@/static/login/back/314505.jpg');
+  /* 左图遮罩透明度：dark 默认。2026-11-29 下调，让背景照片透出左栏 */
+  --login-left-opacity-theme: 1;
+}
+
+/* ------------------------------------------------------------------
+ * 皮肤令牌（计划 §10.6）：每套皮肤 × 两底色只换令牌 + 装饰层，
+ * 不改布局、不切 DOM。皮肤 ID 由 themeStore 写到 html[data-skin]。
+ * 颜色类令牌已由 @keystone/skins/skins.css（[data-skin][data-theme]，0,2,0）
+ * 提供，这里只留 keystone 未覆盖的项目私有项。
+ * ------------------------------------------------------------------ */
+
+/* 国庆：日=暖金+红，夜=绛红+金线
+ * 2026-12-11 重调夜间配色：原来的 #170509→#6b1915 偏棕发灰，整体像蒙了一层土；
+ * 改为更饱和的绛红（红分量抬升、绿蓝分量压低），山峦同步提亮分档，保住层次。 */
+:root[data-skin="national-day"][data-theme="light"] {
+  --sso-surface: rgba(255, 250, 246, .86);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #e8a33d;
+  --sso-glow-1: rgba(216, 74, 48, .16);
+  --sso-glow-2: rgba(232, 163, 61, .16);
+  /* 节日插画私有令牌：国潮场景、左栏竖幅、票券金线 */
+  --sso-fest-ribbon: var(--ds-color-accent);
+  --sso-fest-gold: #c98f2e;
+  --sso-fest-gold-soft: #e8c27a;
+  --sso-fest-gold-ink: #8a5a12;
+  --sso-fest-aside-1: #b62b1c;
+  --sso-fest-aside-2: #7d1610;
+  --sso-fest-aside-ink: #ffe9c9;
+  --sso-fest-mountain-1: #e2a082;
+  --sso-fest-mountain-2: #c46544;
+  --sso-fest-mountain-3: #8f2b1c;
+  /* 左栏旭日光晕核心色：浅色取暖金，深色改成红光，避免大块金晕压深红发棕 */
+  --sso-fest-aside-glow-core: rgba(255, 226, 170, .5);
+  /* 国旗五星：亮黄（GB 12982 旗面黄）与描边，区别于场景金线 */
+  --sso-fest-star: #f6c94d;
+  --sso-fest-star-line: #b07820;
+  /* 背景交给 HolidayScene 的场景层，不再铺单张照片 */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+:root[data-skin="national-day"][data-theme="dark"] {
+  /* 2026-12-11 四调：三调的「近黑 + 血红」被用户读成恐怖片色调。
+   * 夜空改成深靛蓝（国庆夜景的路子：暗蓝天幕 + 暖金地平线），
+   * 红色只保留在左栏、按钮与票券金线上，不再铺满全屏。 */
+  --ds-color-bg: #1a1226;
+  --ds-color-bg-subtle: #21172e;
+  --ds-color-surface: #2e2136;
+  --ds-color-surface-raised: #382a41;
+  --ds-color-surface-sunken: #120c1a;
+  --ds-color-border: rgba(255, 196, 110, .24);
+  --ds-color-border-strong: rgba(255, 205, 125, .55);
+  --ds-color-text: #ffe9dc;
+  --ds-color-text-muted: #d9a893;
+  /* 朱红收深一档：原来的 #e64b3a 偏珊瑚橙，压不住深底；实心按钮改用暖白字
+   *（inverse 默认是深色，珊瑚底上会读成「黑字压亮橙」，与国潮红金不搭）。 */
+  --ds-color-accent: #d63c2c;
+  --ds-color-accent-hover: #ea5443;
+  --ds-color-accent-soft: rgba(214, 60, 44, .16);
+  --ds-color-ring: rgba(214, 60, 44, .40);
+  --ds-color-text-inverse: #fff3e8;
+  --sso-surface: rgba(44, 30, 44, .76);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #ffc861;
+  --sso-glow-1: rgba(255, 140, 90, .18);
+  --sso-glow-2: rgba(255, 200, 97, .18);
+  /* 2026-12-11 三调：远山原来 #7d3234 比地平线还亮，整条底边读成「土棕色沙丘」。
+   * 四调随夜空转靛蓝：远山改夜色紫灰，近山压深，只靠金脊线勾轮廓。 */
+  --sso-fest-ribbon: #8f1a22;
+  --sso-fest-gold: #e9b45c;
+  --sso-fest-gold-soft: #ffd796;
+  --sso-fest-gold-ink: #ffd796;
+  --sso-fest-aside-1: #6e1a22;
+  --sso-fest-aside-2: #331016;
+  --sso-fest-aside-ink: #ffd9a8;
+  --sso-fest-mountain-1: #4c3650;
+  --sso-fest-mountain-2: #32233c;
+  --sso-fest-mountain-3: #1e1428;
+  /* 深色旭日光晕改暖橙：金色大光斑压在深红上会发棕，正是用户报「颜色奇怪」的主因 */
+  --sso-fest-aside-glow-core: rgba(255, 175, 120, .30);
+  --sso-fest-star: #ffd75e;
+  --sso-fest-star-line: #dfa945;
+  /* 照片背景兜底图：国庆夜间（场景层接管后置空） */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+
+/* 中秋：日=米白+桂花金，夜=深蓝+月白 */
+:root[data-skin="mid-autumn"][data-theme="light"] {
+  --sso-surface: rgba(255, 252, 244, .88);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #d9a441;
+  --sso-glow-1: rgba(176, 132, 42, .16);
+  --sso-glow-2: rgba(217, 164, 65, .16);
+  --sso-fest-ribbon: var(--ds-color-accent);
+  --sso-fest-gold: #b0842a;
+  --sso-fest-gold-soft: #d9b060;
+  --sso-fest-gold-ink: #7a5a18;
+  --sso-fest-moon-core: #f5d888;
+  --sso-fest-moon-glow: rgba(245, 216, 136, .55);
+  --sso-fest-cloud: #c9a97a;
+  /* 中秋浅色底：左栏仍走深蓝月夜，与页面米白形成对照 */
+  --sso-fest-aside-1: #26325a;
+  --sso-fest-aside-2: #141d3a;
+  --sso-fest-aside-ink: #f7e7c4;
+  /* 照片背景兜底图：中秋日间（场景层接管后置空） */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+:root[data-skin="mid-autumn"][data-theme="dark"] {
+  --sso-surface: rgba(18, 26, 52, .74);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #ffd98a;
+  --sso-glow-1: rgba(140, 165, 255, .22);
+  --sso-glow-2: rgba(255, 217, 138, .18);
+  --sso-fest-ribbon: var(--ds-color-accent);
+  --sso-fest-gold: #e5c98d;
+  --sso-fest-gold-soft: #f7e6bc;
+  --sso-fest-gold-ink: #f7e6bc;
+  --sso-fest-moon-core: #f2dfae;
+  --sso-fest-moon-glow: rgba(240, 219, 163, .24);
+  --sso-fest-cloud: #46598f;
+  --sso-fest-aside-1: #18244f;
+  --sso-fest-aside-2: #0b1338;
+  --sso-fest-aside-ink: #f2e5c2;
+  /* 照片背景兜底图：中秋夜间（场景层接管后置空） */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+
+/* 春节：日=朱红+金，夜=暗红+灯笼暖光 */
+:root[data-skin="spring-festival"][data-theme="light"] {
+  --sso-surface: rgba(255, 248, 244, .88);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #e8b23a;
+  --sso-glow-1: rgba(200, 50, 30, .18);
+  --sso-glow-2: rgba(232, 178, 58, .18);
+  --sso-fest-ribbon: var(--ds-color-accent);
+  --sso-fest-gold: #c8952e;
+  --sso-fest-gold-soft: #e8c06a;
+  --sso-fest-gold-ink: #8a6114;
+  --sso-fest-lantern: #d33a26;
+  /* 灯笼绢面用的亮/暗两档与暖光，够出球面体积感（2026-12-11 重绘宫灯） */
+  --sso-fest-lantern-hi: #f4684f;
+  --sso-fest-lantern-dark: #a8271a;
+  --sso-fest-lantern-glow: rgba(255, 154, 92, .5);
+  --sso-fest-aside-1: #c03122;
+  --sso-fest-aside-2: #8a1a12;
+  --sso-fest-aside-ink: #ffeccb;
+  /* 春节红绸/横批底色：比灯笼更深一档，保证金线字可读 */
+  --sso-fest-spring-panel: #c02a16;
+  /* 照片背景兜底图：春节日间（场景层接管后置空） */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+:root[data-skin="spring-festival"][data-theme="dark"] {
+  /* 2026-12-11 深色重调：原 #17060a 近黑血幕 + 苍白珊瑚按钮（skins.css #ffb3a0）
+   * 被用户读成恐怖片。改成「除夕灯笼暖光下的夜」：底色整体抬暖抬亮，
+   * accent 从浅珊瑚改为实灯笼红 + 暖白按钮字，冷蓝灰输入框另在 index.css 覆盖。 */
+  --ds-color-bg: #2a1310;
+  --ds-color-bg-subtle: #331813;
+  --ds-color-surface: #3d1c15;
+  --ds-color-surface-raised: #4a251b;
+  --ds-color-surface-sunken: #1e0c09;
+  --ds-color-border: rgba(255, 178, 120, .24);
+  --ds-color-border-strong: rgba(255, 200, 140, .55);
+  --ds-color-text: #ffe9da;
+  --ds-color-text-muted: #e2b49c;
+  --ds-color-text-subtle: #c99076;
+  --ds-color-accent: #d0391f;
+  --ds-color-accent-hover: #e2502e;
+  --ds-color-accent-soft: rgba(208, 57, 31, .18);
+  --ds-color-ring: rgba(224, 96, 58, .40);
+  --ds-color-text-inverse: #fff6ea;
+  --sso-surface: rgba(60, 26, 19, .74);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #ffcf6b;
+  --sso-glow-1: rgba(255, 140, 90, .24);
+  --sso-glow-2: rgba(255, 207, 107, .20);
+  --sso-fest-ribbon: var(--ds-color-accent);
+  --sso-fest-gold: #f0c06a;
+  --sso-fest-gold-soft: #ffdc9e;
+  --sso-fest-gold-ink: #ffdc9e;
+  --sso-fest-lantern: #d63a24;
+  --sso-fest-lantern-hi: #f97a50;
+  --sso-fest-lantern-dark: #9c1f12;
+  --sso-fest-lantern-glow: rgba(255, 150, 90, .50);
+  --sso-fest-aside-1: #8a2c1c;
+  --sso-fest-aside-2: #521710;
+  --sso-fest-aside-ink: #ffe3b9;
+  --sso-fest-spring-panel: #b82d1a;
+  /* 照片背景兜底图：春节夜间（场景层接管后置空） */
+  --login-bg-image: none;
+  /* 左图遮罩透明度：节日统一 .85 */
+  --login-left-opacity-theme: 0.85;
+}
+
+/* 生日（天蓝晴空）：日=天蓝+鹅黄，夜=夜空蓝+暖黄。
+ * 背景不用单张照片：由 LoginShell 的照片墙层（.sso-bday-wall）绘制，
+ * 这里把 --login-bg-image 置 none，避免全屏背景再铺一张图与照片墙打架。 */
+:root[data-skin="birthday"][data-theme="light"] {
+  --sso-surface: rgba(250, 253, 255, .86);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #ffc94d;
+  --sso-glow-1: rgba(43, 143, 224, .18);
+  --sso-glow-2: rgba(255, 201, 77, .14);
+  --sso-grid: rgba(40, 120, 200, .06);
+  --login-bg-image: none;
+  --login-left-opacity-theme: 0.85;
+  /* 照片墙压暗层：保证登录卡与文字对比度 */
+  --sso-bday-dim: rgba(242, 249, 255, .52);
+}
+:root[data-skin="birthday"][data-theme="dark"] {
+  --sso-surface: rgba(16, 34, 52, .78);
+  --sso-accent-soft: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  --sso-accent-2: #ffd47a;
+  --sso-glow-1: rgba(90, 176, 240, .24);
+  --sso-glow-2: rgba(255, 212, 122, .16);
+  --sso-grid: rgba(110, 180, 255, .07);
+  --login-bg-image: none;
+  --login-left-opacity-theme: 0.85;
+  --sso-bday-dim: rgba(10, 22, 34, .58);
+}

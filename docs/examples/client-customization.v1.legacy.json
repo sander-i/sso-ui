@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "style": {
+    "background": "https://cdn.example.com/login-bg.jpg",
+    "leftImage": "/login/side.jpg",
+    "icon": "/login/icon.png",
+    "title": "旧版登录",
+    "inputPlaceholder": "账号/密码",
+    "opacity": 80,
+    "opacities": {
+      "background": 90,
+      "form": 80,
+      "input": 100,
+      "button": 100,
+      "leftImage": 70
+    },
+    "align": "center"
+  },
+  "features": {
+    "allowRegister": true
+  }
+}

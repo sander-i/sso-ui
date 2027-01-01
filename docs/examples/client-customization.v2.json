@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "clientId": "demo-retail",
+  "brand": {
+    "logo": "/brand/demo-logo.svg",
+    "title": "示例零售工作台",
+    "footer": "© 2026 Example Retail"
+  },
+  "layout": "split",
+  "assets": {
+    "lightBackground": "/brand/bg-light.webp",
+    "darkBackground": "/brand/bg-dark.webp",
+    "leftImage": "/brand/side-light.webp",
+    "leftImageDark": "/brand/side-dark.webp"
+  },
+  "tokens": {
+    "accent": "#7c3aed",
+    "accent2": "#06b6d4",
+    "radius": "14px"
+  },
+  "theme": {
+    "policy": "selectable",
+    "allowed": [
+      "light",
+      "dark"
+    ],
+    "allowHoliday": true,
+    "timezone": "Asia/Shanghai",
+    "autoSwitch": {
+      "enabled": true,
+      "dayStart": "06:00",
+      "dayEnd": "19:00"
+    }
+  },
+  "holidays": [
+    {
+      "id": "brand-day",
+      "name": "品牌日",
+      "annual": [
+        "11-11"
+      ],
+      "priority": 200,
+      "skin": "brand",
+      "supportsBase": true,
+      "defaultBase": "dark",
+      "tokens": {
+        "accent": "#ff4d6d",
+        "accent2": "#ffd166"
+      },
+      "assets": {
+        "lightBackground": "/brand/brandday-light.webp",
+        "darkBackground": "/brand/brandday-dark.webp"
+      }
+    },
+    {
+      "id": "anniversary-2026",
+      "name": "十周年",
+      "dates": [
+        "2026-06-18",
+        "2026-06-19"
+      ],
+      "priority": 300,
+      "skin": "brand",
+      "supportsBase": false,
+      "defaultBase": "light",
+      "tokens": {
+        "accent": "#0f766e",
+        "accent2": "#f59e0b"
+      },
+      "assets": {
+        "lightBackground": "/brand/anniversary.webp"
+      }
+    }
+  ],
+  "features": {
+    "allowRegister": false
+  }
+}

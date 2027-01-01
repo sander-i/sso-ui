@@ -1,0 +1,914 @@
+{
+  "meta": {
+    "purpose": "resolveView 行为基线（M3 → @keystone/runtime-core 迁移前后必须逐字段相等）",
+    "check": "npm run test:resolve-golden",
+    "regenerate": "npm run test:resolve-golden:write",
+    "notes": [
+      "时间点为固定 Date，不读系统时钟",
+      "pref.timezone 恒为有效值，不触达 deviceTimezone，结果与机器无关",
+      "全局节假日段的时间点依赖 chinese-days@1.5.9 数据；升该依赖需重跑 --write"
+    ],
+    "counts": {
+      "prefs": 8,
+      "customs": 25,
+      "times": 24,
+      "cases": 525
+    }
+  }
+  "prefs": {
+    "p-auto-default-light": {
+      "mode": "auto",
+      "skin": "default",
+      "base": "light",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-auto-default-dark": {
+      "mode": "auto",
+      "skin": "default",
+      "base": "dark",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-manual-default-light": {
+      "mode": "manual",
+      "skin": "default",
+      "base": "light",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-manual-default-dark": {
+      "mode": "manual",
+      "skin": "default",
+      "base": "dark",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-auto-national-day-light": {
+      "mode": "auto",
+      "skin": "national-day",
+      "base": "light",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-manual-mid-autumn-dark": {
+      "mode": "manual",
+      "skin": "mid-autumn",
+      "base": "dark",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-auto-spring-festival-light": {
+      "mode": "auto",
+      "skin": "spring-festival",
+      "base": "light",
+      "timezone": "Asia/Shanghai"
+    },
+    "p-manual-default-dark-variants": {
+      "mode": "manual",
+      "skin": "default",
+      "base": "dark",
+      "timezone": "Asia/Shanghai",
+      "variants": {
+        "national-day": "light"
+      }
+    }
+  },
+  "customs": {
+    "none": null,
+    "inherit-plain": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      }
+    },
+    "platform-skin": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      },
+      "skin": "national-day"
+    },
+    "rollback": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "allowHoliday": false
+      },
+      "skin": "national-day",
+      "tokens": {
+        "accent": "#ff0000"
+      }
+    },
+    "fixed-dark": {
+      "version": 2,
+      "theme": {
+        "policy": "fixed",
+        "fixed": {
+          "base": "dark",
+          "skin": "mid-autumn"
+        }
+      }
+    },
+    "fixed-light": {
+      "version": 2,
+      "theme": {
+        "policy": "fixed",
+        "fixed": {
+          "base": "light",
+          "skin": "default"
+        }
+      }
+    },
+    "selectable-light-only": {
+      "version": 2,
+      "theme": {
+        "policy": "selectable",
+        "allowed": [
+          "light"
+        ]
+      }
+    },
+    "selectable-invalid": {
+      "version": 2,
+      "theme": {
+        "policy": "selectable",
+        "allowed": [
+          "purple"
+        ]
+      }
+    },
+    "tokens": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      },
+      "tokens": {
+        "accent": "#123456",
+        "accent2": "#223344",
+        "accentSoft": "#334455",
+        "bg": "#000001",
+        "surface": "#ffffff",
+        "surfaceDark": "#111111",
+        "text": "#222222",
+        "textMuted": "#333333",
+        "radius": "8px",
+        "fontSans": "Inter, sans-serif"
+      }
+    },
+    "radius-non-px": {
+      "version": 2,
+      "tokens": {
+        "radius": "50%"
+      }
+    },
+    "holidays-exact": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      },
+      "holidays": [
+        {
+          "id": "h-exact",
+          "name": "公司日",
+          "skin": "brand",
+          "dates": [
+            "2026-05-18"
+          ],
+          "supportsBase": false,
+          "defaultBase": "dark",
+          "priority": 200,
+          "tokens": {
+            "accent": "#abcdef"
+          },
+          "assets": {
+            "lightBackground": "/l.png",
+            "darkBackground": "/d.png"
+          }
+        }
+      ]
+    },
+    "holidays-annual": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      },
+      "holidays": [
+        {
+          "id": "h-annual",
+          "name": "周年",
+          "skin": "spring-festival",
+          "annual": [
+            "05-18"
+          ]
+        }
+      ]
+    },
+    "holidays-conflict": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit"
+      },
+      "holidays": [
+        {
+          "id": "b-low",
+          "name": "低",
+          "skin": "default",
+          "dates": [
+            "2026-05-18"
+          ],
+          "priority": 10
+        },
+        {
+          "id": "a-high",
+          "name": "高",
+          "skin": "national-day",
+          "dates": [
+            "2026-05-18"
+          ],
+          "priority": 50
+        },
+        {
+          "id": "c-tie",
+          "name": "同优先",
+          "skin": "mid-autumn",
+          "dates": [
+            "2026-05-18"
+          ],
+          "priority": 50
+        }
+      ]
+    },
+    "assets-photo": {
+      "version": 2,
+      "backgroundMode": "photo",
+      "assets": {
+        "lightBackground": "/lb.jpg",
+        "darkBackground": "/db.jpg",
+        "leftImage": "/l1.jpg",
+        "leftImageDark": "/l2.jpg"
+      }
+    },
+    "assets-solid": {
+      "version": 2,
+      "backgroundMode": "solid",
+      "backgroundColor": "#123456"
+    },
+    "assets-solid-unsafe": {
+      "version": 2,
+      "backgroundMode": "solid",
+      "backgroundColor": "javascript:alert(1)"
+    },
+    "assets-gradient": {
+      "version": 2,
+      "backgroundMode": "gradient",
+      "backgroundColor": "#123456"
+    },
+    "auto-off": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "autoSwitch": {
+          "enabled": false
+        }
+      }
+    },
+    "auto-window": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "autoSwitch": {
+          "enabled": true,
+          "dayStart": "08:00",
+          "dayEnd": "20:00"
+        }
+      }
+    },
+    "auto-window-cross-midnight": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "autoSwitch": {
+          "enabled": true,
+          "dayStart": "22:00",
+          "dayEnd": "06:00"
+        }
+      }
+    },
+    "auto-start-eq-end": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "autoSwitch": {
+          "enabled": true,
+          "dayStart": "00:00",
+          "dayEnd": "00:00"
+        }
+      }
+    },
+    "tz-custom": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "timezone": "America/New_York"
+      }
+    },
+    "tz-auto-invalid": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "timezone": "Bad/Zone",
+        "autoSwitch": {
+          "enabled": true,
+          "timezone": "America/New_York"
+        }
+      }
+    },
+    "tz-invalid-all": {
+      "version": 2,
+      "theme": {
+        "policy": "inherit",
+        "timezone": "Bad/Zone"
+      }
+    },
+    "combo-skin-holiday-tokens": {
+      "version": 2,
+      "skin": "national-day",
+      "theme": {
+        "policy": "selectable",
+        "allowed": [
+          "light",
+          "dark"
+        ],
+        "allowHoliday": true
+      },
+      "tokens": {
+        "accent": "#0f0f0f",
+        "radius": "6px"
+      },
+      "holidays": [
+        {
+          "id": "h-combo",
+          "name": "组合",
+          "skin": "brand",
+          "dates": [
+            "2026-10-01"
+          ],
+          "supportsBase": true
+        }
+      ],
+      "backgroundMode": "photo",
+      "assets": {
+        "lightBackground": "/cl.jpg",
+        "darkBackground": "/cd.jpg"
+      }
+    }
+  },
+  "times": {
+    "w-Asia-Shanghai-0559": "2026-05-17T21:59:00.000Z",
+    "w-Asia-Shanghai-0600": "2026-05-17T22:00:00.000Z",
+    "w-Asia-Shanghai-1759": "2026-05-18T09:59:00.000Z",
+    "w-Asia-Shanghai-1800": "2026-05-18T10:00:00.000Z",
+    "w-Asia-Shanghai-2359": "2026-05-18T15:59:00.000Z",
+    "w-Asia-Shanghai-0000": "2026-05-17T16:00:00.000Z",
+    "w-America-New_York-0559": "2026-05-18T09:59:00.000Z",
+    "w-America-New_York-0600": "2026-05-18T10:00:00.000Z",
+    "w-America-New_York-1759": "2026-05-18T21:59:00.000Z",
+    "w-America-New_York-1800": "2026-05-18T22:00:00.000Z",
+    "w-America-New_York-2359": "2026-05-19T03:59:00.000Z",
+    "w-America-New_York-0000": "2026-05-18T04:00:00.000Z",
+    "w-UTC-0559": "2026-05-18T05:59:00.000Z",
+    "w-UTC-0600": "2026-05-18T06:00:00.000Z",
+    "w-UTC-1759": "2026-05-18T17:59:00.000Z",
+    "w-UTC-1800": "2026-05-18T18:00:00.000Z",
+    "w-UTC-2359": "2026-05-18T23:59:00.000Z",
+    "w-UTC-0000": "2026-05-18T00:00:00.000Z",
+    "w-midday": "2026-05-18T04:00:00.000Z",
+    "h-national-day": "2026-10-01T04:00:00.000Z",
+    "h-national-day-night": "2026-10-01T15:59:00.000Z",
+    "h-mid-autumn": "2026-09-25T04:00:00.000Z",
+    "h-spring-festival": "2027-02-06T04:00:00.000Z",
+    "h-dst-gap": "2026-03-08T07:00:00.000Z"
+  },
+  "cases": [
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-America-New_York-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-UTC-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"h-national-day","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"h-national-day-night","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"h-mid-autumn","o":{"base":"light","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"h-spring-festival","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"none","t":"h-dst-gap","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-0600","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-1759","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-0559","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-0600","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-1759","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-1800","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-2359","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-America-New_York-0000","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-0559","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-0600","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-1759","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-1800","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-2359","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-UTC-0000","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"h-national-day","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"h-national-day-night","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"h-mid-autumn","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"h-spring-festival","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"platform-skin","t":"h-dst-gap","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-Asia-Shanghai-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-America-New_York-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-UTC-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"h-national-day","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"h-national-day-night","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"h-mid-autumn","o":{"base":"light","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"h-spring-festival","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-off","t":"h-dst-gap","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-America-New_York-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-UTC-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"h-national-day","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"h-national-day-night","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"h-mid-autumn","o":{"base":"light","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"h-spring-festival","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window","t":"h-dst-gap","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"h-national-day","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"h-national-day-night","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"h-mid-autumn","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-window-cross-midnight","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-0559","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-Asia-Shanghai-0000","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-0600","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-1759","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"h-national-day","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"h-national-day-night","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"h-mid-autumn","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-custom","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-1800","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-America-New_York-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-2359","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-UTC-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"h-national-day","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"h-national-day-night","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"h-mid-autumn","o":{"base":"light","skin":"mid-autumn","locked":false,"policy":"inherit","source":"global-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"h-spring-festival","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-exact","t":"h-dst-gap","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"none","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-0559","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-0600","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-1759","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-1800","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-2359","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-America-New_York-0000","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-0559","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-0600","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-1759","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-1800","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-2359","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-UTC-0000","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"h-national-day","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"h-national-day-night","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"h-mid-autumn","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"h-spring-festival","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"platform-skin","t":"h-dst-gap","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-off","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-window-cross-midnight","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-America-New_York-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-0559","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-0600","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-UTC-0000","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-custom","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-1759","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-1800","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-2359","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-Asia-Shanghai-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-America-New_York-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-0559","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-0600","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-1759","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-1800","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-2359","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-UTC-0000","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"h-national-day","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"h-national-day-night","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"h-mid-autumn","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"h-spring-festival","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-exact","t":"h-dst-gap","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"inherit-plain","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"rollback","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"selectable-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tokens","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-auto-default-light","c":"radius-non-px","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-annual","t":"w-midday","o":{"base":"light","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"holidays-conflict","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"assets-photo","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/lb.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l1.jpg\")"}}},
+    {"p":"p-auto-default-light","c":"assets-solid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-auto-default-light","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-auto-default-light","c":"assets-gradient","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-auto-default-light","c":"auto-start-eq-end","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"tz-invalid-all","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cl.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-dark","c":"none","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"inherit-plain","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"platform-skin","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"rollback","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"selectable-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"tokens","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-auto-default-dark","c":"radius-non-px","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-dark","c":"holidays-annual","t":"w-midday","o":{"base":"light","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"holidays-conflict","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"assets-photo","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/lb.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l1.jpg\")"}}},
+    {"p":"p-auto-default-dark","c":"assets-solid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-auto-default-dark","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"assets-gradient","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"auto-off","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"auto-window","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"auto-start-eq-end","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"tz-invalid-all","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-dark","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cl.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-light","c":"none","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"inherit-plain","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"platform-skin","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"rollback","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"selectable-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"tokens","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-manual-default-light","c":"radius-non-px","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"holidays-exact","t":"w-midday","o":{"base":"light","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/l.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-light","c":"holidays-annual","t":"w-midday","o":{"base":"light","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"holidays-conflict","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"assets-photo","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/lb.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l1.jpg\")"}}},
+    {"p":"p-manual-default-light","c":"assets-solid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-manual-default-light","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-manual-default-light","c":"assets-gradient","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-manual-default-light","c":"auto-off","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"auto-window","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"auto-start-eq-end","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"tz-custom","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"tz-auto-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"tz-invalid-all","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-light","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cl.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark","c":"inherit-plain","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"rollback","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"selectable-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tokens","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-manual-default-dark","c":"radius-non-px","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-annual","t":"w-midday","o":{"base":"dark","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"holidays-conflict","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"assets-photo","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/db.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l2.jpg\")"}}},
+    {"p":"p-manual-default-dark","c":"assets-solid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-manual-default-dark","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"assets-gradient","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"auto-start-eq-end","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"tz-invalid-all","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cd.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-national-day-light","c":"none","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"inherit-plain","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"platform-skin","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"rollback","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"selectable-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"tokens","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-auto-national-day-light","c":"radius-non-px","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-national-day-light","c":"holidays-annual","t":"w-midday","o":{"base":"light","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"holidays-conflict","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"assets-photo","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/lb.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l1.jpg\")"}}},
+    {"p":"p-auto-national-day-light","c":"assets-solid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-auto-national-day-light","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"assets-gradient","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"auto-off","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"auto-window","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"auto-start-eq-end","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"tz-invalid-all","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-national-day-light","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cl.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-mid-autumn-dark","c":"none","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"inherit-plain","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"platform-skin","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"rollback","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"mid-autumn","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"selectable-invalid","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"tokens","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-manual-mid-autumn-dark","c":"radius-non-px","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-mid-autumn-dark","c":"holidays-annual","t":"w-midday","o":{"base":"dark","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"holidays-conflict","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"assets-photo","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/db.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l2.jpg\")"}}},
+    {"p":"p-manual-mid-autumn-dark","c":"assets-solid","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-manual-mid-autumn-dark","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"assets-gradient","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"auto-off","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"auto-window","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"auto-start-eq-end","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"tz-invalid-all","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cd.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-spring-festival-light","c":"none","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"inherit-plain","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"platform-skin","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"rollback","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"selectable-invalid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"tokens","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-auto-spring-festival-light","c":"radius-non-px","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-spring-festival-light","c":"holidays-annual","t":"w-midday","o":{"base":"light","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"holidays-conflict","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"assets-photo","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/lb.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l1.jpg\")"}}},
+    {"p":"p-auto-spring-festival-light","c":"assets-solid","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-auto-spring-festival-light","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"assets-gradient","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"auto-off","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"auto-window","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"auto-start-eq-end","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"tz-invalid-all","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-spring-festival-light","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"light","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cl.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark-variants","c":"none","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"inherit-plain","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"platform-skin","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"rollback","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"fixed-dark","t":"w-midday","o":{"base":"dark","skin":"mid-autumn","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"fixed-light","t":"w-midday","o":{"base":"light","skin":"default","locked":true,"policy":"fixed","source":"client-fixed","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"selectable-light-only","t":"w-midday","o":{"base":"light","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"selectable-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"selectable","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"tokens","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#123456","--ds-color-bg":"#000001","--ds-color-text":"#222222","--ds-color-text-muted":"#333333","--ds-font-sans":"Inter, sans-serif","--ds-radius-lg":"8px","--ds-radius-md":"6px","--ds-radius-sm":"4px","--ds-radius-xl":"11px","--sso-accent-2":"#223344","--sso-accent-soft":"#334455","--sso-surface":"#ffffff","--sso-surface-dark":"#111111"}}},
+    {"p":"p-manual-default-dark-variants","c":"radius-non-px","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"holidays-exact","t":"w-midday","o":{"base":"dark","skin":"brand","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#abcdef","--login-bg-override":"url(\"/d.png\")","--login-bg-size":"cover"}}},
+    {"p":"p-manual-default-dark-variants","c":"holidays-annual","t":"w-midday","o":{"base":"dark","skin":"spring-festival","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"holidays-conflict","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"inherit","source":"client-holiday","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"assets-photo","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--login-bg-override":"url(\"/db.jpg\")","--login-bg-size":"cover","--login-left-image":"url(\"/l2.jpg\")"}}},
+    {"p":"p-manual-default-dark-variants","c":"assets-solid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{"--login-bg-color":"#123456"}}},
+    {"p":"p-manual-default-dark-variants","c":"assets-solid-unsafe","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"solid","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"assets-gradient","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"gradient","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"auto-off","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"auto-window","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"auto-window-cross-midnight","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"auto-start-eq-end","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"tz-custom","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"tz-auto-invalid","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"tz-invalid-all","t":"w-midday","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"user","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-default-dark-variants","c":"combo-skin-holiday-tokens","t":"w-midday","o":{"base":"dark","skin":"national-day","locked":false,"policy":"selectable","source":"client-skin","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{"--ds-color-accent":"#0f0f0f","--ds-radius-lg":"6px","--ds-radius-md":"4px","--ds-radius-sm":"3px","--ds-radius-xl":"8px","--login-bg-override":"url(\"/cd.jpg\")","--login-bg-size":"cover"}}},
+    {"p":"p-auto-default-light","c":"inherit-plain","t":"w-midday","z":"America/New_York","o":{"base":"dark","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"America/New_York","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-auto-default-light","c":"inherit-plain","t":"w-midday","z":"Bad/Zone","o":{"base":"light","skin":"default","locked":false,"policy":"inherit","source":"default","tz":"Asia/Shanghai","backgroundMode":"photo","tokens":{}}},
+    {"p":"p-manual-mid-autumn-dark","c":"tz-custom","t":"w-midday","z":"UTC","o":{"base":"dark","skin":"mid-autumn","locked":false,"policy":"inherit","source":"user","tz":"UTC","backgroundMode":"photo","tokens":{}}}
+  ]
+}

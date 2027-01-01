@@ -1,0 +1,1418 @@
+/* 复用语义类：只放跨页面重复模式，不做组件级样式 */
+
+.sso-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1100px 520px at 12% -12%, var(--sso-glow-1), transparent 70%),
+    radial-gradient(900px 480px at 92% 2%, var(--sso-glow-2), transparent 72%),
+    linear-gradient(var(--sso-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sso-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.sso-glass {
+  background: var(--sso-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* 登录卡外框：只负责描边、阴影与 accent 派生色，不再铺底、不做模糊。
+ * 2026-12-09 用户要求左右分开：左栏（人像/背景照片）完全透明，右栏表单单独铺玻璃。
+ * 历史：整卡白色底 40% → 30% → 20% → 10% → 0%，blur 24 → 14 → 6px。 */
+.sso-login-card {
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 8px 32px rgba(10, 15, 24, 0.18);
+  /* 卡片内 accent 用 on-tint 派生色，保证小字号链接 ≥ 4.5:1 */
+  --ds-color-accent: var(--sso-accent-on-glass);
+}
+
+:root[data-theme="dark"] .sso-login-card {
+  border-color: rgba(148, 180, 220, 0.24);
+}
+
+/* 右栏（手机端为整张卡）：只保留白色 10% 底，**桌面不做毛玻璃**（2026-12-09 用户要求取消
+ * backdrop-filter）。左栏不套这个类，只有 SFC 里一层 35% 白底。
+ * 2026-12-10 深色：桌面右栏从 44% 降到 10%（与浅色同透明度），毛玻璃交给票券包裹层；
+ * 手机端单栏没有票券层，深色保留 44%，避免表单直接压在照片上不可读。
+ * 历史：左栏 10% → 16% → 22% → 28% → 35%，右栏 30% → 25% → 20% → 15% → 10%。 */
+.sso-login-pane {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+:root[data-theme="dark"] .sso-login-pane {
+  background: rgba(12, 20, 36, 0.44);
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .sso-login-pane {
+    background: color-mix(in srgb, var(--ds-color-surface) 10%, transparent);
+  }
+
+  :root[data-theme="dark"] .sso-login-pane {
+    background: color-mix(in srgb, var(--ds-color-surface) 44%, transparent);
+  }
+}
+
+/* 桌面双栏的深色右栏：与浅色同为 10%，让背景星图透出来（票券层才是玻璃）。 */
+@media (min-width: 901px) {
+  :root[data-theme="dark"] .sso-login-pane {
+    background: rgba(12, 20, 36, 0.10);
+  }
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  @media (min-width: 901px) {
+    :root[data-theme="dark"] .sso-login-pane {
+      background: color-mix(in srgb, var(--ds-color-surface) 10%, transparent);
+    }
+  }
+}
+
+/* 生日皮肤：右栏整列 pane 更实（2026-12-10 用户选定「更实 / 更清晰」）。
+ * 照片墙比默认背景更花，票券外区域（竖排祝福、天气、时钟）也要压住背景。
+ * 同日再调：45% → 68%（用户报四周文字仍受背景影响）。 */
+@media (min-width: 901px) {
+  :root[data-skin="birthday"] .sso-login-pane {
+    background: rgba(250, 253, 255, 0.68);
+  }
+
+  :root[data-skin="birthday"][data-theme="dark"] .sso-login-pane {
+    background: rgba(16, 34, 52, 0.68);
+  }
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  @media (min-width: 901px) {
+    :root[data-skin="birthday"] .sso-login-pane {
+      background: color-mix(in srgb, var(--ds-color-surface) 68%, transparent);
+    }
+  }
+}
+
+/* 票券四周的小字（天气 / 竖排祝福 / 毫秒时钟）：统一换用 on-glass 派生色，
+ * 并加一层与底色同向的柔光阴影，保证压在照片墙残留纹理上仍可读。 */
+:root[data-skin="birthday"] .sso-bday-weather {
+  color: var(--sso-accent-on-glass-deep);
+}
+
+:root[data-skin="birthday"] .sso-bday-side__text,
+:root[data-skin="birthday"] .sso-bday-clock {
+  color: var(--sso-muted-on-glass);
+  opacity: 1;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+:root[data-skin="birthday"][data-theme="dark"] .sso-bday-side__text,
+:root[data-skin="birthday"][data-theme="dark"] .sso-bday-clock {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+/* 桌面右栏登录表单的票券包裹层：参考生日票券（虚线边框）。
+ * 2026-12-09 用户要求「毛玻璃只加在包裹层」：右栏 section 本身不再模糊，
+ * 这里给票券单独 backdrop-filter，票券以外的区域保持清晰。
+ * 同日后继：去掉两侧半圆缺口（不再用 mask-image 与伪元素），只保留虚线票券外观。
+ * 2026-12-10 浅色底由 surface 60% 降到 38%：60% 时票券在照片上是一块发白平板，
+ * 与四周照片色的色差（RGB 欧氏）达 27；38% 降到 15，标题（26px/600）仍有 4.2:1，
+ * 高于大字号 3:1 阈值。深色底色随浅色同为 46%（用户要求先直接复刻浅色透明度），
+ * 毛玻璃在深浅两色下都启用。 */
+.sso-login-ticket {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 28px 32px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.38);
+  /* 2026-12-10 用户要求去掉虚线（锯齿）边框：保留细实线描边，包裹层轮廓仍然可辨。 */
+  border: 1px solid var(--ds-color-border);
+  box-shadow: 0 8px 26px rgba(20, 48, 74, 0.10);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* 票券内的小字号文字（14px「前往注册」与「没有账号？」）在 38% 底上掉到 3.4–3.6:1。
+ * 这里换用 tokens.css 在 :root 预派生好的 on-glass 色，实测回到 4.6:1 以上。
+ * 不能在此处写 color-mix(var(--ds-color-text-muted) …)：那就是自引用成环，实测取值为空。
+ * 只改本元素作用域内的令牌，按钮底色由 EP 的 --el-color-primary 决定，不受影响。 */
+.sso-login-ticket {
+  --ds-color-accent: var(--sso-accent-on-glass-deep);
+  --ds-color-text-muted: var(--sso-muted-on-glass);
+}
+
+:root[data-theme="dark"] .sso-login-ticket {
+  background: rgba(12, 20, 36, 0.66);
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .sso-login-ticket {
+    background: color-mix(in srgb, var(--ds-color-surface) 46%, transparent);
+  }
+
+  :root[data-theme="dark"] .sso-login-ticket {
+    background: color-mix(in srgb, var(--ds-color-surface) 66%, transparent);
+  }
+}
+
+/* 手机端单栏没有票券包裹层，保留右栏 pane 自身的毛玻璃，避免表单直接压在照片上。
+ * 桌面右栏的毛玻璃已交给 .sso-login-ticket。 */
+@media (max-width: 900px) {
+  .sso-login-pane {
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+
+/* 登录定制化契约：按钮透明度（旧 --login-button-opacity 变量）。
+ * 输入框的 --login-input-opacity 已并入上方表单样式块，这里不再重复声明。 */
+.sso-login-submit {
+  opacity: var(--login-button-opacity, 1);
+}
+
+/* 视口高度：dvh 需 Chromium 108+，低版本回退到 vh（移动端地址栏伸缩时可接受）。
+ * 用 @supports 显式守卫，而不是「重复声明后覆盖」——后者会被 Lightning CSS
+ * 判定为可合并并删掉 vh 那一行，导致低版本内核拿不到任何高度。 */
+.sso-viewport-min {
+  min-height: 100vh;
+}
+
+.sso-viewport-fill {
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .sso-viewport-min {
+    min-height: 100dvh;
+  }
+
+  .sso-viewport-fill {
+    height: 100dvh;
+  }
+}
+
+/* 软键盘安全高度：lvh 是「最大视口高度」，不随软键盘弹出缩小。
+ * 移动端登录页背景层是 absolute inset-0（相对外壳），外壳若用 dvh/vh，
+ * 键盘弹出时外壳变矮会让背景图跟着上收。 */
+.sso-viewport-kb-safe {
+  min-height: 100vh;
+}
+
+@supports (height: 100lvh) {
+  .sso-viewport-kb-safe {
+    min-height: 100lvh;
+  }
+}
+
+/* 背景层高度锁定（手机端）走内联 style（见 LoginShell 的 lockedViewportHeight）：
+ * 安卓 adjustResize 会压矮 WebView 本身，vh / dvh / lvh 在 WebView 内全部跟着变小，
+ * 只有「键盘弹出前记下的像素高度」能真正锁住。 */
+
+/* 手机端 banner 高度：clamp() 需 Chromium 79+，旧内核（如 Chrome 78）会把整条
+ * 声明判为无效 → 高度归零 → 卡片负 margin 把 tab 顶出屏幕。
+ * 先给固定值兜底，再用 @supports 守卫覆盖为弹性值。 */
+.sso-login-banner {
+  height: 200px;
+}
+
+@supports (height: clamp(160px, 40vw, 240px)) {
+  .sso-login-banner {
+    height: clamp(160px, 40vw, 240px);
+  }
+}
+
+/* 登录表单输入框前缀图标：跟随主题次要文字色，16px */
+.sso-login-form .el-input__prefix-inner .el-icon,
+.sso-login-form .el-input__prefix-inner > .el-icon {
+  color: var(--ds-color-text-muted);
+  font-size: 16px;
+}
+
+/* ---------------- 生日皮肤：照片墙背景 ---------------- */
+/* 拍立得相片墙：大小不一、小角度旋转、互相叠压。只在生日皮肤渲染（LoginShell）。 */
+.sso-bday-wall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  /* 2026-12-10 用户报背景太亮：整层压暗（相框白边与照片一起降亮度） */
+  filter: brightness(0.82) saturate(0.96);
+}
+
+:root[data-theme="dark"] .sso-bday-wall {
+  filter: brightness(0.74) saturate(0.96);
+}
+/* 2026-12-11 用户要求去掉拍立得白框：相片直接满铺墙位，只留圆角与投影。 */
+.sso-bday-wall > em {
+  position: absolute;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .26);
+}
+.sso-bday-wall > em > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* 墙位轮换淡入淡出：新旧两张图绝对定位叠放，交叉过渡。
+ * 2026-12-11 轮换节拍改为 5s，过渡拉长到 .9s，让「浅入浅出」看得清。 */
+.sso-bday-tile-fade-enter-active,
+.sso-bday-tile-fade-leave-active {
+  transition: opacity .9s ease-in-out;
+}
+
+.sso-bday-tile-fade-enter-from,
+.sso-bday-tile-fade-leave-to {
+  opacity: 0;
+}
+.sso-bday-wall .w1  { left: 1.5%; top: 5%;   width: 130px; height: 96px;  transform: rotate(-8deg); }
+.sso-bday-wall .w2  { left: 26%;  top: 1.5%; width: 110px; height: 86px;  transform: rotate(5deg); z-index: 2; }
+.sso-bday-wall .w3  { left: 54%;  top: 4%;   width: 140px; height: 100px; transform: rotate(-4deg); }
+.sso-bday-wall .w4  { left: 80%;  top: 2.5%; width: 106px; height: 84px;  transform: rotate(9deg); }
+.sso-bday-wall .w5  { left: 3%;   top: 35%;  width: 118px; height: 90px;  transform: rotate(6deg); }
+.sso-bday-wall .w6  { left: 83%;  top: 32%;  width: 102px; height: 80px;  transform: rotate(-7deg); }
+.sso-bday-wall .w7  { left: 1.5%; top: 67%;  width: 134px; height: 98px;  transform: rotate(-5deg); z-index: 2; }
+.sso-bday-wall .w8  { left: 28%;  top: 74%;  width: 110px; height: 86px;  transform: rotate(7deg); }
+.sso-bday-wall .w9  { left: 60%;  top: 70%;  width: 130px; height: 96px;  transform: rotate(-9deg); z-index: 2; }
+.sso-bday-wall .w10 { left: 82%;  top: 64%;  width: 112px; height: 86px;  transform: rotate(4deg); }
+.sso-bday-wall .w11 { left: 38%;  top: 0.5%; width: 104px; height: 82px;  transform: rotate(7deg); z-index: 2; }
+.sso-bday-wall .w12 { left: 65%;  top: 1.5%; width: 96px;  height: 76px;  transform: rotate(-7deg); }
+/* 2026-12-10 用户要求墙位 +3：w13–w15 分别补左中、右中、底部中间的空档 */
+.sso-bday-wall .w13 { left: 10%;  top: 26%;  width: 118px; height: 90px;  transform: rotate(-7deg); }
+.sso-bday-wall .w14 { left: 85%;  top: 45%;  width: 112px; height: 86px;  transform: rotate(8deg); }
+.sso-bday-wall .w15 { left: 46%;  top: 80%;  width: 126px; height: 96px;  transform: rotate(4deg); z-index: 2; }
+
+/* 桌面端放大相片：1440 视口下 100px 级相片过于稀疏；
+ * 2026-12-09 两轮放大到 300–380px 并收紧分布，减少相片之间的空白 */
+@media (min-width: 1024px) {
+  .sso-bday-wall .w1  { width: 360px; height: 264px; }
+  .sso-bday-wall .w2  { width: 320px; height: 235px; }
+  .sso-bday-wall .w3  { width: 380px; height: 279px; }
+  .sso-bday-wall .w4  { width: 310px; height: 227px; }
+  .sso-bday-wall .w5  { width: 360px; height: 264px; }
+  .sso-bday-wall .w6  { width: 350px; height: 257px; }
+  .sso-bday-wall .w7  { width: 370px; height: 271px; }
+  .sso-bday-wall .w8  { width: 330px; height: 242px; }
+  .sso-bday-wall .w9  { width: 360px; height: 264px; }
+  .sso-bday-wall .w10 { width: 330px; height: 242px; }
+  .sso-bday-wall .w11 { width: 340px; height: 250px; }
+  .sso-bday-wall .w12 { width: 300px; height: 220px; }
+  .sso-bday-wall .w13 { width: 340px; height: 250px; }
+  .sso-bday-wall .w14 { width: 330px; height: 242px; }
+  .sso-bday-wall .w15 { width: 360px; height: 264px; }
+}
+.sso-bday-wall__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--sso-bday-dim, rgba(242, 249, 255, .58));
+}
+
+/* ---------------- 生日皮肤：登录卡（定稿：生日票券） ---------------- */
+
+/* 票券外层：用负 margin 吸收右侧登录框的 padding，尺寸等于整个 section；
+ * 三行网格（留白 / 票券 / 留白），天气与时钟在各自留白行内居中，
+ * 也就是居中了「票券边缘 → 登录框边缘」的整段留白，而不是只居中 section padding。
+ * 左右竖排同样以整段留白（padding + 票券通道）的中线定位。 */
+.sso-bday-card {
+  --sso-bday-ticket-gap: 34px;
+  position: relative;
+  width: calc(100% + 2 * var(--sso-section-pad-x, 1.5rem));
+  height: calc(100% + 2 * var(--sso-section-pad-y, 1.5rem));
+  margin: calc(-1 * var(--sso-section-pad-y, 1.5rem)) calc(-1 * var(--sso-section-pad-x, 1.5rem));
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+/* 票券主体：右栏内的一张完整票券（四周留白 + 两侧缺口）。
+ * 票券自身带一层浅底与阴影，才能从卡片玻璃底上「浮起来」看出是一张票；
+ * 缺口在左右两侧中点各咬一个半圆，是「可撕票券」的识别符号。 */
+.sso-bday-ticket {
+  position: relative;
+  min-height: 0;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 左右留出竖排祝福的通道：登录框内边距 + 通道宽度 */
+  margin: 0 calc(var(--sso-section-pad-x, 1.5rem) + var(--sso-bday-ticket-gap));
+  box-sizing: border-box;
+  padding: 30px 34px;
+  border-radius: 12px;
+  /* 2026-12-10 用户要求调整生日票券透明度：与普通票券对齐（浅 46% / 深 66%），
+   * 并补上毛玻璃，让照片墙透出来但仍保证票券内文字可读。原值：72%。 */
+  background: color-mix(in srgb, var(--ds-color-surface) 46%, transparent);
+  box-shadow: 0 8px 26px rgba(20, 48, 74, .10);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  /* 与桌面票券一致：去掉虚线锯齿，用细实线 */
+  border: 1px solid var(--ds-color-border-strong, var(--ds-color-border));
+  /* 两层遮罩默认叠加：每层只在缺口处透明，其余不透明 → 合成后左右各咬一个半圆 */
+  -webkit-mask-image:
+    radial-gradient(circle 13px at left 50%, transparent 12px, #000 13px),
+    radial-gradient(circle 13px at right 50%, transparent 12px, #000 13px);
+  mask-image:
+    radial-gradient(circle 13px at left 50%, transparent 12px, #000 13px),
+    radial-gradient(circle 13px at right 50%, transparent 12px, #000 13px);
+}
+
+:root[data-theme="dark"] .sso-bday-ticket {
+  background: color-mix(in srgb, var(--ds-color-surface) 66%, transparent);
+}
+
+/* 缺口两侧的虚线断口：用两条短竖线盖住遮罩边缘，让「撕口」看起来是被剪开的 */
+.sso-bday-ticket::before,
+.sso-bday-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ds-color-border-strong, var(--ds-color-border));
+  pointer-events: none;
+}
+.sso-bday-ticket::before { left: -14px; }
+.sso-bday-ticket::after { right: -14px; }
+
+/* 票券上方留白行：在「票券顶 → 登录框顶」整段留白里垂直居中，水平居中 */
+.sso-bday-weather {
+  grid-row: 1;
+  align-self: center;
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ds-color-accent);
+  letter-spacing: .04em;
+  text-align: center;
+  cursor: help;
+}
+.sso-bday-weather__icon { font-size: 14px; line-height: 1; }
+.sso-bday-weather__temp {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 右侧登录框左右留白区：竖排祝福在「票券边缘 → 登录框边缘」整段留白的中线上，
+ * 相对整段留白垂直居中。外层保持水平书写模式（cqi 才会按容器宽度解析），
+ * 宽度取 1em（一个字宽）；竖排放内层，字符盒贴外层右缘，因此外层中心即留白中线。
+ * （writing-mode 放在定位元素上时，Chromium 会把 cqi 解析成容器高度，实测偏 2.4px） */
+.sso-bday-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1em;
+  font-size: 11px;
+  pointer-events: none;
+  user-select: none;
+}
+.sso-bday-side__text {
+  display: block;
+  writing-mode: vertical-rl;
+  /* vertical-rl 的 line box 宽度 = line-height，不压到 1em 会撑出外层，字符偏离通道中线 */
+  line-height: 1;
+  letter-spacing: .22em;
+  color: var(--ds-color-text-muted);
+  opacity: .85;
+  text-align: center;
+}
+.sso-bday-side--left { left: calc((var(--sso-section-pad-x, 1.5rem) + var(--sso-bday-ticket-gap)) / 2 - .5em); }
+/* 右侧不做 180° 旋转：vertical-rl 下汉字本身就是正立的，旋转后反而倒置 */
+.sso-bday-side--right { right: calc((var(--sso-section-pad-x, 1.5rem) + var(--sso-bday-ticket-gap)) / 2 - .5em); }
+
+/* 票券下方留白行：在「票券底 → 登录框底」整段留白里垂直居中，水平居中 */
+.sso-bday-clock {
+  grid-row: 3;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--ds-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 抬头：蛋糕 + 标题 + 生日限定标签，同一行 */
+.sso-bday-header { margin-top: 0; }
+.sso-bday-ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sso-bday-emoji {
+  font-size: 24px;
+  line-height: 1;
+  flex: none;
+}
+.sso-bday-ticket-head .sso-login-title {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: .04em;
+}
+.sso-bday-tag {
+  margin-left: auto;
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ds-color-accent);
+  border: 1px solid var(--ds-color-accent);
+  padding: 0 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 抬头下的副文案与虚线分隔 */
+.sso-bday-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ds-color-text-muted);
+  text-align: left;
+}
+.sso-bday-divider {
+  border: 0;
+  border-top: 1.5px dashed var(--ds-color-border);
+  margin: 14px 0 16px;
+}
+
+/* 登录按钮下方的祝福语 */
+.sso-bday-wish {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ds-color-text-muted);
+  letter-spacing: .02em;
+}
+
+/* 生日皮肤左栏：随机人像用 <img> 铺满，轮换时淡入淡出，避免背景图硬切闪屏 */
+.sso-bday-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.sso-bday-portrait-fade-enter-active,
+.sso-bday-portrait-fade-leave-active {
+  transition: opacity .9s ease-in-out;
+}
+
+.sso-bday-portrait-fade-enter-from,
+.sso-bday-portrait-fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sso-bday-tile-fade-enter-active,
+  .sso-bday-tile-fade-leave-active,
+  .sso-bday-portrait-fade-enter-active,
+  .sso-bday-portrait-fade-leave-active {
+    transition: none;
+  }
+}
+
+/* 生日皮肤左栏：手写体 Happy Birthday，压在人像照片上 */
+.sso-bday-aside-script {
+  position: absolute;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  top: clamp(1.25rem, 3vw, 2.5rem);
+  z-index: 1;
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(10, 30, 60, .45), 0 1px 3px rgba(10, 30, 60, .35);
+  pointer-events: none;
+}
+
+/* 生日皮肤手机端：banner 空区右侧放手写体（与桌面左栏呼应） */
+.sso-bday-banner-script {
+  position: absolute;
+  right: 18px;
+  top: 44px;
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--ds-color-accent);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, .65);
+  pointer-events: none;
+}
+
+/* ============================================================
+ * 节日皮肤（国庆 / 中秋 / 春节）：国潮插画场景 + 竖幅左栏 + 金线票券
+ * 场景层只在三套节日皮肤下渲染（HolidayScene.vue），背景照片令牌已置 none。
+ * ============================================================ */
+
+.sso-fest-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 嵌入预览机身时相对外壳定位，避免盖住外层头部 */
+.sso-fest-scene.is-contained {
+  position: absolute;
+}
+
+.sso-fest-scene__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--sso-fest-veil);
+}
+
+/* 场景天空与压暗层：皮肤 × 底色各一套 */
+:root[data-skin="national-day"][data-theme="light"] .sso-fest-scene {
+  --sso-fest-sky: linear-gradient(132deg, #fdf1e7 0%, #f8dcc5 38%, #efbb98 70%, #dfa072 100%);
+  --sso-fest-veil: radial-gradient(ellipse 60% 55% at 56% 46%, rgba(255, 248, 242, 0) 22%, rgba(255, 245, 236, .40) 72%, rgba(255, 242, 232, .66) 100%);
+  background: var(--sso-fest-sky);
+}
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-scene {
+  /* 2026-12-11 四调：三调的暗绛夜空接近纯黑，叠上血红左栏被读成恐怖片。
+   * 改深靛蓝夜幕 + 右下暖金地平线（国庆夜景路子），红色退回左栏与按钮。 */
+  --sso-fest-sky:
+    radial-gradient(900px 420px at 70% 92%, rgba(255, 150, 90, .28), transparent 64%),
+    linear-gradient(160deg, #101a3a 0%, #1d2450 34%, #39305c 64%, #6a2e3e 100%);
+  --sso-fest-veil: radial-gradient(ellipse 62% 55% at 56% 46%, rgba(10, 10, 26, 0) 24%, rgba(10, 10, 26, .14) 74%, rgba(8, 8, 20, .26) 100%);
+  background: var(--sso-fest-sky);
+}
+:root[data-skin="mid-autumn"][data-theme="light"] .sso-fest-scene {
+  --sso-fest-sky: linear-gradient(140deg, #fdf9ef 0%, #f7edd6 40%, #efe0c2 72%, #e3d0ad 100%);
+  --sso-fest-veil: radial-gradient(ellipse 60% 56% at 56% 46%, rgba(253, 249, 239, 0) 20%, rgba(253, 248, 237, .38) 70%, rgba(250, 244, 229, .62) 100%);
+  background: var(--sso-fest-sky);
+}
+:root[data-skin="mid-autumn"][data-theme="dark"] .sso-fest-scene {
+  /* 2026-12-11 三调：原 #050a1a 近黑，月亮成了黑暗里的苍白球 = 恐怖片感；
+   * 改暖靛蓝渐变，底部不再掉进纯黑，并减轻 veil 边缘压暗 */
+  --sso-fest-sky: linear-gradient(140deg, #0b1233 0%, #111c44 36%, #182652 70%, #21305f 100%);
+  --sso-fest-veil: radial-gradient(ellipse 62% 56% at 56% 46%, rgba(8, 13, 34, 0) 22%, rgba(9, 13, 32, .28) 72%, rgba(7, 10, 26, .46) 100%);
+  background: var(--sso-fest-sky);
+}
+:root[data-skin="spring-festival"][data-theme="light"] .sso-fest-scene {
+  --sso-fest-sky:
+    radial-gradient(680px 380px at 12% 4%, rgba(255, 196, 120, .62), transparent 68%),
+    radial-gradient(620px 360px at 88% 8%, rgba(255, 112, 70, .46), transparent 68%),
+    linear-gradient(138deg, #fff1e2 0%, #ffd0aa 34%, #e87b56 68%, #c6452d 100%);
+  --sso-fest-veil: radial-gradient(ellipse 60% 55% at 56% 46%, rgba(255, 245, 239, 0) 22%, rgba(255, 243, 236, .16) 72%, rgba(255, 240, 231, .34) 100%);
+  background: var(--sso-fest-sky);
+}
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-fest-scene {
+  /* 2026-12-11 深色重调：原 #1c0507→#6a1710 全屏近黑血红，读成恐怖片。
+   * 改为「灯笼暖光下的除夕夜」：深暖褐红打底，上下两团暖金光晕抬亮画面，
+   * 红色仍留在左栏、横批对联与按钮上。 */
+  --sso-fest-sky:
+    radial-gradient(820px 460px at 12% 2%, rgba(255, 170, 96, .42), transparent 66%),
+    radial-gradient(720px 420px at 88% 6%, rgba(255, 124, 76, .30), transparent 68%),
+    radial-gradient(1100px 520px at 50% 104%, rgba(255, 146, 82, .24), transparent 70%),
+    linear-gradient(158deg, #331614 0%, #4c2018 34%, #692c1c 66%, #883f22 100%);
+  --sso-fest-veil: radial-gradient(ellipse 62% 55% at 56% 46%, rgba(30, 10, 8, 0) 24%, rgba(28, 9, 7, .14) 74%, rgba(20, 6, 4, .30) 100%);
+  background: var(--sso-fest-sky);
+}
+
+/* ---- 国庆场景：旭日、五星、山峦、飘带 ---- */
+.sso-fest-sun {
+  position: absolute;
+  left: 9%;
+  top: 14%;
+  width: 460px;
+  height: 460px;
+  width: clamp(300px, 36vw, 460px);
+  height: clamp(300px, 36vw, 460px);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sso-fest-gold-soft) 0%, var(--sso-fest-gold) 34%, rgba(201, 143, 46, .22) 58%, transparent 70%);
+  opacity: .85;
+}
+
+.sso-fest-sun::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid var(--sso-fest-gold);
+  opacity: .55;
+}
+
+/* 深色国庆：旭日整轮隐去——黄光斑压在暗绛天幕上只会读成一块棕色污渍，
+ * 天光改由场景天空右下的暖光晕承担 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-sun {
+  display: none;
+}
+
+/* 深色下飘带三条描边横穿底部山峦，读成「棕色电线」；整层隐去，只留山脊金线 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-ribbon {
+  display: none;
+}
+
+/* 深色下场景烟花只剩细金放射线，贴在暗绛夜空上读成「蜘蛛」；浅色保留 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-firework {
+  display: none;
+}
+
+/* 深色下五星簇在画面上缘被 veil 压暗，补一层金色光晕保持国旗黄；
+ * z-index 抬到 veil 之上，避免先绘制被径向压暗层洗成橄榄色 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-stars {
+  z-index: 2;
+  opacity: 1;
+  filter: drop-shadow(0 0 16px rgba(255, 200, 100, .22));
+}
+
+/* 深色下山脊金线减淡：1px 亮金线在暗绛剪影上太抢眼，像描边贴纸 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-mountain path[stroke] {
+  stroke-opacity: .34;
+}
+
+.sso-fest-stars {
+  position: absolute;
+  left: 19%;
+  top: 3.5%;
+  width: 200px;
+  width: clamp(190px, 15vw, 220px);
+  height: auto;
+  opacity: .9;
+}
+
+/* 手机：卡片上方只有 logo 与卡片间一条窄带，五星收窄并下移，避开 logo 又不出界 */
+@media (max-width: 767px) {
+  .sso-fest-stars {
+    left: 30%;
+    top: 8%;
+    width: 190px;
+  }
+}
+
+.sso-fest-ribbon,
+.sso-fest-clouds,
+.sso-fest-petals,
+.sso-fest-lanterns,
+.sso-fest-plum {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sso-fest-mountain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46%;
+}
+
+.sso-fest-firework {
+  position: absolute;
+  width: 240px;
+  width: clamp(140px, 19vw, 240px);
+  height: auto;
+  opacity: .5;
+}
+
+.sso-fest-firework.is-a {
+  right: 8%;
+  top: 6%;
+}
+
+.sso-fest-firework.is-b {
+  right: 22%;
+  top: 30%;
+  width: 150px;
+  width: clamp(100px, 12vw, 150px);
+  opacity: .32;
+}
+
+/* ---- 中秋场景：满月、云海、玉兔、桂枝 ---- */
+/* 2026-12-11 三调：去掉球面白高光与 90px+30px 大 bloom，改成国潮扁平月盘——
+ * 亮球悬在近黑天空上正是用户报的「恐怖片满月」；月海斑点同步减淡 */
+.sso-fest-moon {
+  position: absolute;
+  left: 10%;
+  top: 12%;
+  width: 430px;
+  height: 430px;
+  width: clamp(280px, 33vw, 430px);
+  height: clamp(280px, 33vw, 430px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 36%, rgba(255, 250, 232, .26), transparent 34%),
+    radial-gradient(circle, var(--sso-fest-moon-core) 0 66%, color-mix(in srgb, var(--sso-fest-moon-core) 34%, transparent) 78%, transparent 88%);
+  box-shadow: 0 0 60px 6px var(--sso-fest-moon-glow);
+}
+
+.sso-fest-moon::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 44%, rgba(140, 110, 60, .05) 0 7%, transparent 8%),
+    radial-gradient(circle at 56% 30%, rgba(140, 110, 60, .04) 0 5%, transparent 6%),
+    radial-gradient(circle at 68% 62%, rgba(140, 110, 60, .045) 0 9%, transparent 10%),
+    radial-gradient(circle at 40% 68%, rgba(140, 110, 60, .035) 0 4%, transparent 5%);
+}
+
+/* 深色下场景月亮退为月华：卡片后只露出柔和光斑，不再有被切开的实心圆顶；
+ * 真正的"月亮本体"由左栏竖幅里的插画月亮承担 */
+:root[data-skin="mid-autumn"][data-theme="dark"] .sso-fest-moon {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sso-fest-moon-core) 46%, transparent) 0 26%,
+    color-mix(in srgb, var(--sso-fest-moon-core) 16%, transparent) 52%,
+    transparent 76%
+  );
+  box-shadow: none;
+}
+
+:root[data-skin="mid-autumn"][data-theme="dark"] .sso-fest-moon::before {
+  display: none;
+}
+
+/* 移动端：卡片顶到 y≈186，大月亮只会露出被切开的半圆（深色下尤其像恐怖片）；
+ * 缩成完整小月，悬在卡片上方空隙里。深色这里恢复实心盘——桌面「月华光斑」缩小后
+ * 只剩一团模糊脏点，小尺寸必须给清晰月轮 + 细金边 */
+@media (max-width: 767px) {
+  .sso-fest-moon {
+    left: 12%;
+    top: 7.4%;
+    width: 118px;
+    height: 118px;
+    border: 1px solid color-mix(in srgb, var(--sso-fest-gold) 26%, transparent);
+  }
+
+  :root[data-skin="mid-autumn"][data-theme="dark"] .sso-fest-moon {
+    background:
+      radial-gradient(circle at 40% 36%, rgba(255, 250, 232, .22), transparent 34%),
+      radial-gradient(circle, var(--sso-fest-moon-core) 0 66%, color-mix(in srgb, var(--sso-fest-moon-core) 34%, transparent) 78%, transparent 88%);
+    box-shadow: 0 0 40px 2px var(--sso-fest-moon-glow);
+  }
+
+  /* /app/login（banner + hideHeader）：卡片顶到 y≈137 且 banner 题字占据上方，
+   * 小月亮会撞题字、被卡片削边 → 该页隐藏月亮，氛围由题字 + 底色承担 */
+  .sso-shell-banner .sso-fest-moon {
+    display: none;
+  }
+}
+
+.sso-fest-osmanthus {
+  position: absolute;
+  right: -30px;
+  top: 0;
+  width: 420px;
+  width: clamp(280px, 30vw, 420px);
+  height: auto;
+}
+
+/* ---- 春节场景：灯笼、梅花、红绸与金云 ---- */
+
+/* 金红纸屑：持续飘落 */
+.sso-fest-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sso-fest-confetti-bit {
+  opacity: .8;
+}
+
+/* 春节左右两侧的竖幅对联；窄屏隐藏，避免压到卡片。
+ * 2026-12-11 二次重做：去掉笨重金轴头，改成洒金红纸 + 细金框 + 细木轴。
+ * 文案换成平仄正确的五言：「岁岁平安日」（上联，仄收）/「年年如意春」（下联，平收）。 */
+.sso-fest-couplet {
+  position: absolute;
+  top: 15%;
+  width: 50px;
+  height: 54%;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--sso-font-script);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: .34em;
+  text-indent: .34em;
+  color: #ffe4b0;
+  background:
+    radial-gradient(circle, rgba(255, 229, 170, .5) 0 .8px, transparent 1.5px) 0 0 / 29px 23px,
+    radial-gradient(circle, rgba(255, 229, 170, .34) 0 .7px, transparent 1.4px) 13px 9px / 41px 33px,
+    linear-gradient(90deg, rgba(70, 8, 4, .30), rgba(255, 238, 204, .10) 14%, transparent 52%, rgba(70, 8, 4, .18) 88%, rgba(50, 5, 2, .32)),
+    linear-gradient(180deg, #c8351f 0%, #ac2114 48%, #871509 100%);
+  border: 1px solid rgba(232, 190, 120, .85);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 226, 170, .10),
+    inset 0 0 0 4px rgba(255, 216, 150, .42),
+    inset 0 0 20px rgba(96, 12, 5, .42),
+    0 10px 26px rgba(60, 8, 4, .26);
+  text-shadow: 0 1px 0 rgba(90, 18, 8, .55), 0 0 12px rgba(255, 214, 140, .28);
+  opacity: .97;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 上下细木轴：比纸面略宽，两端做金属轴头高光 */
+.sso-fest-couplet::before,
+.sso-fest-couplet::after {
+  content: '';
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  height: 7px;
+  border-radius: 3.5px;
+  background:
+    radial-gradient(circle at 5px 50%, #ffe9b8 0 2.6px, rgba(138, 92, 24, .9) 3.2px 4px, transparent 4.2px),
+    radial-gradient(circle at calc(100% - 5px) 50%, #ffe9b8 0 2.6px, rgba(138, 92, 24, .9) 3.2px 4px, transparent 4.2px),
+    linear-gradient(180deg, #f2d79b 0%, #cfa04a 42%, #8a5c18 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 214, .6),
+    0 2px 6px rgba(60, 8, 4, .3);
+}
+
+.sso-fest-couplet::before { top: -6px; }
+.sso-fest-couplet::after { bottom: -6px; }
+
+.sso-fest-couplet.is-left { left: 2.2%; }
+.sso-fest-couplet.is-right { right: 2.2%; }
+
+@media (max-width: 1199px) {
+  .sso-fest-couplet { display: none; }
+}
+
+/* 顶部横批：洒金红纸横幅，细金框 + 四角金钉；窄屏隐藏避免与品牌区/主题控件相撞。
+ * 2026-12-11 二次重做：去掉两端圆柱形金轴头（像电池），改为平整纸面 + 细金边框，
+ * 靠洒金斑点、内框与投影出「真的红纸」质感。 */
+.sso-fest-scroll {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: clamp(300px, 26vw, 404px);
+  height: 70px;
+  padding: 0 48px;
+  display: grid;
+  place-items: center;
+  font-family: var(--sso-font-script);
+  font-size: clamp(24px, 2vw, 31px);
+  letter-spacing: .44em;
+  text-indent: .44em;
+  color: #ffe4b0;
+  background:
+    radial-gradient(circle, rgba(255, 229, 170, .5) 0 .8px, transparent 1.5px) 0 0 / 31px 24px,
+    radial-gradient(circle, rgba(255, 229, 170, .32) 0 .7px, transparent 1.4px) 15px 10px / 43px 35px,
+    radial-gradient(120% 170% at 50% -30%, rgba(255, 238, 204, .20), transparent 62%),
+    linear-gradient(90deg, rgba(70, 8, 4, .26), rgba(255, 238, 204, .07) 12%, transparent 48%, rgba(70, 8, 4, .16) 90%, rgba(50, 5, 2, .28)),
+    linear-gradient(180deg, #cf3a22 0%, #b32416 52%, #8f160b 100%);
+  border: 1px solid rgba(232, 190, 120, .9);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 226, 170, .10),
+    inset 0 0 0 5px rgba(255, 216, 150, .44),
+    inset 0 0 30px rgba(96, 12, 5, .44),
+    0 12px 30px rgba(60, 8, 4, .28);
+  text-shadow: 0 1px 0 rgba(90, 18, 8, .55), 0 0 14px rgba(255, 214, 140, .3);
+  opacity: .98;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 横批保持平整纸面，不加轴头或铆钉：金框 + 洒金点已经够；窄屏直接隐藏。 */
+
+/* 灯笼字：楷体金字 */
+.sso-fest-lantern-char {
+  font-family: var(--sso-font-script);
+  fill: var(--sso-fest-gold-soft);
+  text-anchor: middle;
+  opacity: .94;
+}
+
+@media (max-width: 767px) {
+  .sso-fest-scroll { display: none; }
+}
+
+/* 灯笼画在压暗层之上，避免顶部灯笼被 veil 洗淡 */
+.sso-fest-lanterns { z-index: 1; }
+
+/* 1280 / 1366 视口下登录卡到屏幕边缘只剩 ~130px，挂着的灯笼会被卡片裁掉半边；
+ * 此时整组隐藏，保留同样在边缘的对联与横批，避免「半只灯笼」的破图感。 */
+@media (max-width: 1419px) {
+  .sso-fest-lanterns { display: none; }
+}
+
+/* 春节两侧灯笼的吊点：左上角与右上角 */
+.sso-fest-firework.is-c {
+  left: 4%;
+  top: 14%;
+}
+
+.sso-fest-firework.is-d {
+  right: 4%;
+  top: 10%;
+}
+
+.sso-fest-lantern-group.is-left {
+  transform-box: view-box;
+  transform-origin: 142px 0;
+}
+
+.sso-fest-lantern-group.is-right {
+  transform-box: view-box;
+  transform-origin: 1282px 0;
+}
+
+/* ---- 动效：只做一次入场 + 缓慢环境漂浮；减少动态时全部关闭 ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .sso-fest-scene {
+    animation: sso-fest-in 900ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  .sso-fest-sun,
+  .sso-fest-moon {
+    animation: sso-fest-breathe 9s ease-in-out infinite alternate;
+  }
+
+  .sso-fest-petal {
+    animation: sso-fest-fall 12s linear infinite;
+  }
+
+  .sso-fest-lantern-group.is-left {
+    animation: sso-fest-sway 5.2s ease-in-out infinite alternate;
+  }
+
+  .sso-fest-lantern-group.is-right {
+    animation: sso-fest-sway 6.4s ease-in-out infinite alternate-reverse;
+  }
+
+  .sso-fest-confetti-bit {
+    animation: sso-fest-fall 12s linear infinite;
+  }
+
+  .sso-fest-twinkle {
+    animation: sso-fest-twinkle 3.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sso-fest-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sso-fest-breathe {
+  from { filter: brightness(.96); }
+  to { filter: brightness(1.08); }
+}
+
+@keyframes sso-fest-fall {
+  0% { transform: translate3d(0, -6vh, 0) rotate(0); opacity: 0; }
+  12% { opacity: .9; }
+  100% { transform: translate3d(46px, 108vh, 0) rotate(220deg); opacity: .2; }
+}
+
+@keyframes sso-fest-sway {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.2deg); }
+}
+
+@keyframes sso-fest-twinkle {
+  from { opacity: .25; }
+  to { opacity: .85; }
+}
+
+/* ---- 左栏竖幅：节日插画替代默认人物抠图 ---- */
+:root[data-skin="national-day"] .sso-login-aside,
+:root[data-skin="mid-autumn"] .sso-login-aside,
+:root[data-skin="spring-festival"] .sso-login-aside {
+  background-color: transparent;
+}
+
+.sso-fest-aside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(168deg, var(--sso-fest-aside-1), var(--sso-fest-aside-2));
+}
+
+.sso-fest-aside__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 深色国庆左栏：金雾远山在暗绛底上会泛出一层土黄，压到几乎不可见；
+ * 18px 金色飘带与五星旁的小烟花同理——横在画面里读成「划痕」与「泥点」，深色下隐去 */
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-aside__hill.is-far {
+  fill-opacity: .03;
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-aside__hill-line.is-far {
+  stroke-opacity: .34;
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-aside__hill.is-near {
+  fill-opacity: .22;
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-aside__sash,
+:root[data-skin="national-day"][data-theme="dark"] .sso-fest-aside__spark {
+  display: none;
+}
+
+.sso-fest-aside__fu {
+  font-family: var(--sso-font-script);
+  font-size: 96px;
+  fill: var(--sso-fest-gold-soft);
+  opacity: .5;
+}
+
+.sso-fest-aside__frame {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid var(--sso-fest-gold-soft);
+  border-radius: 10px;
+  opacity: .55;
+  pointer-events: none;
+}
+
+.sso-fest-aside__frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--sso-fest-gold-soft);
+  border-radius: 7px;
+  opacity: .35;
+}
+
+.sso-fest-aside__title {
+  position: absolute;
+  top: 42px;
+  left: 44px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--sso-font-script);
+  font-size: 42px;
+  letter-spacing: .16em;
+  color: var(--sso-fest-aside-ink);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .28);
+  pointer-events: none;
+}
+
+.sso-fest-aside__sub {
+  position: absolute;
+  top: 48px;
+  right: 42px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--sso-font-display);
+  font-size: 12px;
+  letter-spacing: .32em;
+  color: var(--sso-fest-aside-ink);
+  opacity: .88;
+  pointer-events: none;
+}
+
+.sso-fest-aside__seal {
+  position: absolute;
+  left: 44px;
+  bottom: 42px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--sso-fest-aside-ink);
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  font-family: var(--sso-font-display);
+  font-size: 24px;
+  color: var(--sso-fest-aside-ink);
+  background: rgba(255, 255, 255, .06);
+  opacity: .86;
+  pointer-events: none;
+}
+
+/* 节日卡片外框也走金线，手机端无票券层时仍有节日轮廓 */
+:root[data-skin="national-day"] .sso-login-card,
+:root[data-skin="mid-autumn"] .sso-login-card,
+:root[data-skin="spring-festival"] .sso-login-card {
+  border-color: rgba(201, 143, 46, .45);
+}
+
+:root[data-skin="national-day"][data-theme="dark"] .sso-login-card,
+:root[data-skin="mid-autumn"][data-theme="dark"] .sso-login-card,
+:root[data-skin="spring-festival"][data-theme="dark"] .sso-login-card {
+  border-color: rgba(233, 180, 92, .42);
+}
+
+/* ---- 右栏票券：金线、内框、四角 ---- */
+.sso-festive-ticket {
+  border-color: rgba(201, 143, 46, .52);
+  box-shadow: 0 10px 34px rgba(30, 12, 6, .14);
+}
+
+:root[data-theme="dark"] .sso-festive-ticket {
+  border-color: rgba(233, 180, 92, .46);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .28);
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .sso-festive-ticket {
+    border-color: color-mix(in srgb, var(--sso-fest-gold) 52%, transparent);
+  }
+
+  :root[data-theme="dark"] .sso-festive-ticket {
+    border-color: color-mix(in srgb, var(--sso-fest-gold) 46%, transparent);
+  }
+
+  .sso-festive-ticket::before {
+    border-color: color-mix(in srgb, var(--sso-fest-gold) 26%, transparent);
+  }
+}
+
+.sso-festive-ticket::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 143, 46, .26);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.sso-fest-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: solid var(--sso-fest-gold);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.sso-fest-corner.is-tl {
+  left: 14px;
+  top: 14px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.sso-fest-corner.is-tr {
+  right: 14px;
+  top: 14px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.sso-fest-corner.is-bl {
+  left: 14px;
+  bottom: 14px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.sso-fest-corner.is-br {
+  right: 14px;
+  bottom: 14px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* ---- 票券抬头：印章 + 标题 + 节日标签 + 副文案 + 金色分隔线 ---- */
+.sso-fest-header {
+  margin-top: 0;
+}
+
+.sso-fest-header__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sso-fest-seal {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  background: var(--ds-color-accent);
+  color: var(--ds-color-accent-contrast, var(--ds-color-bg));
+  font-family: var(--sso-font-display);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .24);
+}
+
+.sso-fest-seal.is-gold {
+  background: var(--sso-fest-gold);
+  color: #3a2408;
+}
+
+.sso-fest-header .sso-login-title {
+  margin: 0;
+  font-family: var(--sso-font-display);
+  font-size: 24px;
+  letter-spacing: .12em;
+}
+
+.sso-fest-tag {
+  margin-left: auto;
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sso-fest-gold);
+  color: var(--sso-fest-gold-ink);
+  font-size: 11px;
+  letter-spacing: .16em;
+  white-space: nowrap;
+}
+
+.sso-fest-sub {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--ds-color-text-muted);
+  letter-spacing: .06em;
+}
+
+.sso-fest-rule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+  color: var(--sso-fest-gold);
+}
+
+.sso-fest-rule::before,
+.sso-fest-rule::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor);
+  opacity: .55;
+}
+
+.sso-fest-rule::after {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+
+.sso-fest-rule i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+}
+
+/* ---- 票券底部链接与祝福 ---- */
+.sso-fest-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 13px;
+  font-size: 12px;
+  color: var(--ds-color-text-muted);
+}
+
+.sso-fest-links button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ds-color-accent);
+  font: inherit;
+}
+
+.sso-fest-links button:hover {
+  text-decoration: underline;
+}
+
+.sso-fest-wish {
+  margin: 15px 0 0;
+  padding-top: 13px;
+  text-align: center;
+  border-top: 1px dashed rgba(201, 143, 46, .38);
+  font-family: var(--sso-font-display);
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: var(--ds-color-text-muted);
+}
+
+/* ---- 手机端：无左栏，场景仍铺满；banner 顶部给节日题字 ---- */
+.sso-fest-banner-title {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  transform: translateX(-50%);
+  font-family: var(--sso-font-script);
+  font-size: 28px;
+  font-size: clamp(24px, 7vw, 30px);
+  letter-spacing: .18em;
+  white-space: nowrap;
+  color: var(--ds-color-text);
+  text-shadow: 0 2px 14px rgba(255, 248, 240, .7);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .sso-fest-banner-title {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
+}
+
+/* ---- 右栏底色：桌面给票券留出可辨识的画框；手机端保证表单可读 ---- */
+@media (min-width: 901px) {
+  :root[data-skin="national-day"] .sso-login-pane,
+  :root[data-skin="mid-autumn"] .sso-login-pane,
+  :root[data-skin="spring-festival"] .sso-login-pane {
+    background: rgba(255, 250, 246, .30);
+  }
+
+  :root[data-skin="national-day"][data-theme="dark"] .sso-login-pane {
+    background: rgba(22, 14, 34, .40);
+  }
+
+  :root[data-skin="spring-festival"][data-theme="dark"] .sso-login-pane {
+    background: rgba(44, 18, 14, .28);
+  }
+
+  :root[data-skin="mid-autumn"][data-theme="dark"] .sso-login-pane {
+    background: rgba(12, 18, 38, .34);
+  }
+}
+
+@media (max-width: 900px) {
+  :root[data-skin="national-day"] .sso-login-pane,
+  :root[data-skin="spring-festival"] .sso-login-pane {
+    background: rgba(255, 248, 243, .78);
+  }
+
+  :root[data-skin="mid-autumn"] .sso-login-pane {
+    background: rgba(255, 251, 241, .78);
+  }
+
+  :root[data-skin="national-day"][data-theme="dark"] .sso-login-pane {
+    background: rgba(20, 12, 30, .80);
+  }
+
+  :root[data-skin="spring-festival"][data-theme="dark"] .sso-login-pane {
+    background: rgba(36, 14, 11, .74);
+  }
+
+  :root[data-skin="mid-autumn"][data-theme="dark"] .sso-login-pane {
+    background: rgba(10, 16, 34, .76);
+  }
+}
