@@ -2,9 +2,22 @@
 // Copyright (c) 2026 sander
 
 import { getDayDetail } from 'chinese-days'
+import type { Base as KeystoneBase, Skin as KeystoneSkin } from '@keystone/runtime-core'
 
-export type Base = 'light' | 'dark'
-export type Skin = 'default' | 'national-day' | 'mid-autumn' | 'spring-festival' | 'birthday'
+export type Base = KeystoneBase
+/**
+ * 应用层皮肤 = `@keystone/runtime-core` 的共享皮肤 + sso-ui 自带的 `birthday`。
+ *
+ * `birthday` 目前只在 sso-ui 内定义（见下方 BIRTHDAY_DATES 与 SKIN_META），runtime-core 0.2.0
+ * 的 `Skin` 联合类型还没有收录它；resolveView 对 holidayResolver 命中结果里的 skin 原样透传，
+ * 所以运行时不受影响，只在类型边界处与上游对齐（见 resolve.ts / themeStore.ts 的注释）。
+ */
+export type Skin = KeystoneSkin | 'birthday'
+
+/** resolved.skin 的类型来自 runtime-core（不含 `birthday`），统一用字符串级判断识别生日皮肤 */
+export function isBirthdaySkin(skin: string | undefined): boolean {
+  return skin === 'birthday'
+}
 
 /** 中文节日名 → 皮肤。未列出的节日不套皮肤，避免"半成品皮肤"。
  * 生日不是公共假日（chinese-days 不会命中），只经手动选择或平台日期配置生效。 */

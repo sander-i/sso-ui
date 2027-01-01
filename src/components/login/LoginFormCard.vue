@@ -4,6 +4,7 @@ import { Key, Lock, Present, User } from '@element-plus/icons-vue'
 import { fetchWeatherNow, WEATHER_ICON, WEATHER_WISH, type WeatherNow } from '@/common/weather'
 import { resolved } from '@/themes/themeStore'
 import { FESTIVE_META, isFestiveSkin } from '@/themes/festive'
+import { isBirthdaySkin } from '@/themes/holidays'
 import HolidayHeader from '@/components/theme/HolidayHeader.vue'
 import type { LoginAlign } from './useLoginSkin'
 
@@ -58,7 +59,7 @@ const alignItems = computed(() =>
 )
 
 /** 生日皮肤下才渲染卡片装饰；其他皮肤登录卡零变化 */
-const isBirthday = computed(() => resolved.value.skin === 'birthday')
+const isBirthday = computed(() => isBirthdaySkin(resolved.value.skin))
 
 /** 节日皮肤（国庆 / 中秋 / 春节）：票券金线 + 印章抬头 + 节日祝福 */
 const festiveSkin = computed(() => (isFestiveSkin(resolved.value.skin) ? resolved.value.skin : null))

@@ -22,11 +22,12 @@ import type {
   ClientCustomization,
   Layout,
   Resolved,
-  Skin,
+  Skin as KeystoneSkin,
   ThemeCapabilities,
   UserPref,
 } from '@keystone/runtime-core'
 import { applyResolved } from '@keystone/runtime-web'
+import type { Skin } from './holidays'
 import { RESOLVE_OPTIONS, SSO_ASSET_VARS } from './resolve'
 
 export const THEME_KEY = 'sso-theme'
@@ -174,7 +175,9 @@ export function setMode(mode: UserPref['mode']): void {
 
 export function setSkin(skin: Skin, base?: Base): void {
   dropDeepLink()
-  controller.setSkin(skin, base)
+  // skin 可能是 sso-ui 应用层扩展的 `birthday`，runtime-core 0.2.0 的 Skin 类型尚未收录；
+  // 控制器按字符串保存并原样返回，运行行为不变，仅此处做类型对齐。
+  controller.setSkin(skin as KeystoneSkin, base)
 }
 
 export function setBase(base: Base): void {

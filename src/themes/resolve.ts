@@ -58,7 +58,9 @@ export const SSO_ASSET_VARS: AssetVarMap = {
 }
 
 export const RESOLVE_OPTIONS: ResolveOptions = {
-  holidayResolver: holidayOf,
+  // holidayOf 会返回 sso-ui 应用层扩展的 `birthday` 皮肤，而 runtime-core 0.2.0 的 HolidayHit/Skin
+  // 类型尚未收录它；resolveView 对命中结果的 skin 原样透传（不做白名单过滤），所以这里只放宽类型。
+  holidayResolver: holidayOf as unknown as ResolveOptions['holidayResolver'],
   extraTokenVars: SSO_TOKEN_VARS,
 }
 

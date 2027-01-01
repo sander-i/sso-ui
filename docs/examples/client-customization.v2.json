@@ -3,8 +3,8 @@
   "clientId": "demo-retail",
   "brand": {
     "logo": "/brand/demo-logo.svg",
-    "title": "示例零售工作台",
-    "footer": "© 2026 Example Retail"
+    "title": "Acme 零售工作台",
+    "footer": "© 2026 Acme Retail"
   },
   "layout": "split",
   "assets": {

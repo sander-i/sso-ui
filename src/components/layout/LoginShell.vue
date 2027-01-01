@@ -4,6 +4,7 @@ import cutoutLightImage from '@/static/login/314715-cutout.png'
 import cutoutDarkImage from '@/static/login/228809-cutout.png'
 import { resolved } from '@/themes/themeStore'
 import { FESTIVE_META, isFestiveSkin } from '@/themes/festive'
+import { isBirthdaySkin } from '@/themes/holidays'
 import { createWallState, tickWall, type WallRotationState } from '@/themes/wallRotation'
 import HolidayScene from '@/components/theme/HolidayScene.vue'
 import HolidayAside from '@/components/theme/HolidayAside.vue'
@@ -206,7 +207,7 @@ const bgLayerStyle = computed<CSSProperties>(() => ({
  * 位置/旋转见 components.css 的 .sso-bday-wall 块；压暗层用 --sso-bday-dim。
  * 只有生日皮肤渲染此层；该皮肤下 --login-bg-image 已置 none，全屏层只留光晕与网格。
  */
-const birthdaySkin = computed(() => resolved.value.skin === 'birthday')
+const birthdaySkin = computed(() => isBirthdaySkin(resolved.value.skin))
 const WALL_TILES = [
   'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8',
   'w9', 'w10', 'w11', 'w12', 'w13', 'w14', 'w15',
