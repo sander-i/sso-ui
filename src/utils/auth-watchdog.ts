@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // 登录态看门狗：监听「其它平台退出登录 / SSO 会话失效」，把 sso-ui 自身拉回登录页
 //
 // 背景：统一登出（am/guard 等接入方调用 SSO /oauth/logout）只会通知各接入应用的

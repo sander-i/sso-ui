@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 router.post('/login', async (req, res) => {
     // 验证用户凭证
     const isValid = await validateCredentials(req.body)

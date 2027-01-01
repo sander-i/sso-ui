@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { ElMessage } from 'element-plus'
 
 const CHECKS: Array<{ name: string; label: string; test: () => boolean }> = [

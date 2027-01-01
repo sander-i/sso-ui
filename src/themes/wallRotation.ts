@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 生日照片墙的随机轮换状态机。
  *

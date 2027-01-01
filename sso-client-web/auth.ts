@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 核心：createSsoAuth
 // 接入方只需：复制本目录 -> createSsoAuth 配置 -> 路由守卫挂钩 -> axios 挂载
 import { ref, type Ref } from 'vue'

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 公共类型（SsoUser 以 sso.ts 为单一来源）
 import type { Ref } from 'vue'
 import type { SsoUser } from './sso'

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import Cookies from 'js-cookie';
 
 // 带类型校验的 Cookie 操作

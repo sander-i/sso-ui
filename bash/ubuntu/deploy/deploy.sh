@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 sander
+
 # SSO-UI 一键部署脚本（Ubuntu + Nginx）
 set -Eeuo pipefail
 export LC_ALL=C

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 心跳检测（登录态保活 + 账号切换感知）
 // 统一实现：以 BFF /me 为主校验（能感知本端会话失效与账号切换），低频拉取 SSO 定制化接口校正间隔
 //   （customization.features.heartbeatIntervalSeconds，0 = 停止）；连续失败 3 次触发 onExpired；

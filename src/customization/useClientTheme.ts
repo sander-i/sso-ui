@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { computed, ref } from 'vue'
 import { getCustomization } from '@/request/apis/kisso/html5'
 import { setCustomization } from '@/themes/themeStore'

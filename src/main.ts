@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { createApp } from 'vue'
 // 1. 令牌：必须早于 Element Plus 与所有业务样式
 import '@keystone/tokens/tokens.css'

@@ -1,4 +1,7 @@
-﻿<#
+﻿# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 sander
+
+<#
 SSO-UI 一键部署脚本（Windows 10 / PowerShell 5.1）
 静态文件由内置 Node 服务托管，并将 /am、/sso 反向代理到后端。
 #>

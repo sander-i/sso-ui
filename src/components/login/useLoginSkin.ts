@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { computed, reactive, ref, unref, type Ref } from 'vue'
 
 export type LoginSkinSection = 'web' | 'android'

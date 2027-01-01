@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web axios 挂载：401 静默重登优先（无跳转），失败回退清会话 + 防抖跳转 SSO 登录
 import type { SsoAuth } from './types'
 

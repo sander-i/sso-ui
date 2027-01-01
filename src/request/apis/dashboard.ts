@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import httpRequest from '@/request/index'
 
 // 内部运营 Dashboard 接口（AM 侧 X-Internal-Token 保护，经 vite/nginx 同源代理转发）

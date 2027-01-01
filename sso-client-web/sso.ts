@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 前端接入助手（随接入包分发）
 // 用法：
 //   import { createSsoWeb } from '@/sso/sso'

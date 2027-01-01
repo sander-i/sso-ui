@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 export type FestiveSkin = 'national-day' | 'mid-autumn' | 'spring-festival'
 
 export const FESTIVE_SKINS: FestiveSkin[] = ['national-day', 'mid-autumn', 'spring-festival']

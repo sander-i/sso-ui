@@ -10,6 +10,3 @@ SEC-07 | src/views/app-login.vue | v-model:password 双向绑定，非明文口�
 SEC-07 | src/views/login.vue | v-model:password 双向绑定，非明文口令
 SEC-07 | src/views/preview-android.vue | v-model:password 双向绑定，非明文口令
 SEC-07 | src/views/preview-web.vue | v-model:password 双向绑定，非明文口令
-
-# 根 LICENSE 已声明 MIT，逐文件 SPDX 头留待后续统一补充
-LIC-06 | | 根 LICENSE 已声明 MIT，逐文件 SPDX 头留待后续统一补充

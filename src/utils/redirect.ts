@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 把目标 URL 的 path/search/hash 重建到当前 origin 上。
  * pathname 以 `//` 开头时，`new URL(pathname, origin)` 会把它当作协议相对地址

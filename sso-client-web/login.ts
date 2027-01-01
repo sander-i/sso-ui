@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 站内登录弹窗：XHR 直登 SSO（无页面跳转），成功后静默重建本端会话
 import type { SsoAuth } from './types'
 

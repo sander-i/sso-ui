@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { parseWallTime } from '@/themes/resolve'
 import { setPreviewClock } from '@/themes/themeStore'
 import { deviceTimezone, isValidTimezone } from '@/themes/holidays'

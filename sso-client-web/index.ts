@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 汇总导出
 // 来源版本：sso-client-web v1.5.0（2026-10-15，心跳统一为 BFF /me 主校验 + 定制化间隔自适应 + 账号切换感知）
 export const SSO_WEB_VERSION = '1.5.0'

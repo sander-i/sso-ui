@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 主题状态（Vue 适配层）。
  *

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 定制化归一化：M3 起由 `@keystone/runtime-core` 提供。
  *

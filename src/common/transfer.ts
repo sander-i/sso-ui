@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 export const createTransfer = () => {
     const listeners: { [key: string]: Function[] } = {};
     const on = (event: string, callback: Function) => {

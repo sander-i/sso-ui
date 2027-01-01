@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 router.get('/verify', async (req, res) => {
     const { temp_token } = req.query
 

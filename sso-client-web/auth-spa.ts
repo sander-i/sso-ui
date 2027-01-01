@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 公共客户端（SPA）：OIDC 授权码 + PKCE（S256），无 client_secret
 // 用法：createSsoSpaAuth({ clientId, redirectUri }) -> login() / handleCallback() / logout({ mode })
 // 安全：access_token/refresh_token 存 sessionStorage（页面级）；刷新令牌走 RFC 7009 吊销；不支持 WebView

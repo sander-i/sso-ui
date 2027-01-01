@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import {createRouter, createWebHistory, RouteRecordRaw} from 'vue-router';
 
 // 引入你的组件

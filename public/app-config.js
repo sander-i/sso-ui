@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /*
  * 运行时配置：部署后可直接修改本文件，无需重新构建前端。
  * 留空字符串的项会回落到构建期的 VITE_* 变量或代码默认值。

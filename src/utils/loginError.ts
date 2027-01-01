@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 登录失败提示统一处理：
  * - 「账号/密码」类错误统一收敛为友好文案「账号或密码有误！」；

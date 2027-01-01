@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 // sso-client-web 路由守卫模板（vue-router 4）
 import type { SsoAuth } from './types'
 

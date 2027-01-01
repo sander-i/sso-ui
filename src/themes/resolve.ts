@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 /**
  * 主题解析：M3 起由 `@keystone/runtime-core` 提供，本文件只做两件 sso-ui 专属的事：
  *

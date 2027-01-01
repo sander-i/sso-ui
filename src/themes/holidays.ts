@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 sander
+
 import { getDayDetail } from 'chinese-days'
 
 export type Base = 'light' | 'dark'
