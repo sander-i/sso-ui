@@ -54,3 +54,6 @@ _tail.jsonl
 
 # 生日照片墙原图（手机原图单张 3–23MB，总计 ~157MB），只入库 wall-opt/ 缩略图
 src/static/login/wall/
+
+# 本地开源自检报告（发布依据，不入库）
+oss-preflight-reports/
