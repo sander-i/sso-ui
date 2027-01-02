@@ -20,8 +20,8 @@ DEFAULT_SSO_HOST="127.0.0.1"
 DEFAULT_SSO_PORT="8443"
 DEFAULT_PROFILE="pre"
 # AM 内部接口令牌：仅在 nginx 侧注入 X-Internal-Token，绝不下发到前端产物
-# 默认与 AM 侧的内部接口令牌保持一致；生产可用 --internal-token 覆盖
-DEFAULT_INTERNAL_TOKEN="change-me-internal-token"
+# 默认留空（fail-closed）：必须通过 --internal-token 或环境变量 AM_INTERNAL_TOKEN 传入
+DEFAULT_INTERNAL_TOKEN=""
 
 ACTION="install"
 if (($#)) && [[ "$1" != -* ]]; then ACTION="$1"; shift; fi
@@ -78,7 +78,7 @@ options:
   --sso-host HOST       SSO 后端地址，默认 ${DEFAULT_SSO_HOST}
   --sso-port PORT       SSO 后端端口，默认 ${DEFAULT_SSO_PORT}
   --install-deps        使用 apt 安装 nginx/curl/nodejs/npm
-  --internal-token T    AM 内部接口令牌（默认 ${DEFAULT_INTERNAL_TOKEN}，须与 AM 侧内部接口令牌一致），由 Nginx 注入 X-Internal-Token
+  --internal-token T    AM 内部接口令牌（必填，可用环境变量 AM_INTERNAL_TOKEN 提供，须与 AM 侧内部接口令牌一致），由 Nginx 注入 X-Internal-Token
   --no-reload           修改配置后不 reload
   --check-backend       安装前探活依赖后端（默认开启，不可达仅告警）
   --skip-backend-check  关闭后端探活
@@ -93,8 +93,8 @@ options:
   sudo ./deploy.sh uninstall --purge --yes
 
 注意:
-  内置令牌默认值与 AM 侧内部接口令牌默认值一致（change-me-internal-token）；
-  生产环境应通过 --internal-token 或 sudo -E AM_INTERNAL_TOKEN=... 覆盖，两侧必须保持一致。
+  脚本不内置默认令牌；安装/升级时必须通过 --internal-token 或 sudo -E AM_INTERNAL_TOKEN=... 提供，
+  并与 AM 侧内部接口令牌保持一致。
 USAGE
 }
 
