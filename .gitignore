@@ -11,6 +11,9 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+!vendor/keystone/tokens/dist/
+!vendor/keystone/preset-tailwind/dist/
+!vendor/keystone/skins/dist/
 coverage
 *.local
 

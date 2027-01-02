@@ -1,0 +1,29 @@
+{
+  "name": "@keystone/skins",
+  "version": "0.1.0",
+  "description": "Keystone 节日皮肤数据包：skins.json + tokens.json -> skins.css / skins.ts",
+  "type": "module",
+  "files": [
+    "dist",
+    "skins.json"
+  ],
+  "exports": {
+    "./skins.css": "./dist/skins.css",
+    "./skins.ts": "./dist/skins.ts",
+    "./skins.json": "./skins.json",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "verify": "node src/verify.mjs",
+    "test": "npm run build && npm run verify",
+    "prepack": "node src/build.mjs"
+  },
+  "keywords": [
+    "design-tokens",
+    "skins",
+    "keystone"
+  ],
+  "license": "MIT"
+}

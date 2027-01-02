@@ -1,0 +1,32 @@
+{
+  "name": "@keystone/preset-tailwind",
+  "version": "0.1.0",
+  "description": "Keystone 设计令牌的 Tailwind 4 映射：theme.css 只含颜色+字体（零布局影响），theme-scale.css 追加 spacing/radius/text（需显式引入）",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./theme.css": "./dist/theme.css",
+    "./theme-scale.css": "./dist/theme-scale.css",
+    "./dist/theme.css": "./dist/theme.css",
+    "./dist/theme-scale.css": "./dist/theme-scale.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/theme.css"
+  ],
+  "scripts": {
+    "build": "node src/build.mjs",
+    "verify": "node src/verify.mjs",
+    "test": "npm run build && npm run verify",
+    "prepack": "node src/build.mjs"
+  },
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "keystone",
+    "design-tokens"
+  ],
+  "license": "MIT"
+}

@@ -10,3 +10,8 @@ SEC-07 | src/views/app-login.vue | v-model:password 双向绑定，非明文口�
 SEC-07 | src/views/login.vue | v-model:password 双向绑定，非明文口令
 SEC-07 | src/views/preview-android.vue | v-model:password 双向绑定，非明文口令
 SEC-07 | src/views/preview-web.vue | v-model:password 双向绑定，非明文口令
+
+# 内嵌 @keystone/* 运行时发布产物，构建必需，非本项目构建产物
+REP-03 | vendor/keystone/tokens/dist/* | 内嵌 @keystone/tokens 发布物，运行时必需
+REP-03 | vendor/keystone/preset-tailwind/dist/* | 内嵌 @keystone/preset-tailwind 发布物，运行时必需
+REP-03 | vendor/keystone/skins/dist/* | 内嵌 @keystone/skins 发布物，运行时必需

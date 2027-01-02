@@ -1,0 +1,18 @@
+{
+  "name": "@keystone/runtime-core",
+  "version": "0.2.0",
+  "description": "Keystone 运行时核心：主题解析（六档优先级）+ 归一化 + 框架无关控制器。零依赖、零 DOM",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "license": "MIT"
+}

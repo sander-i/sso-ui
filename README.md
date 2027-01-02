@@ -132,9 +132,7 @@ pnpm dev                  # 开发模式（vite --mode dev，端口 8688）
 
 Vite 通过 `proxy` 把 `.env` 中的 `VITE_API_SSO_BASE` 前缀代理到 `VITE_API_SSO_URL`（指向 sso-server，如 `http://localhost:8443`），实现开发期免跨域。
 
-> **依赖说明**：`@keystone/*`（`adapter-element`、`preset-tailwind`、`runtime-core`、`runtime-web`、`skins`、`tokens`）是配套的 Keystone 设计系统包。
-> 若 `pnpm install` 解析不到它们（`ERR_PNPM_FETCH_404`），需要先把 `@keystone/*` 发布到公共 npm，或通过 `.npmrc` 的
-> `@keystone:registry` 指向可访问的制品库后再安装。
+> **依赖说明**：`@keystone/*`（`adapter-element`、`preset-tailwind`、`runtime-core`、`runtime-web`、`skins`、`tokens`）已内嵌在 `vendor/keystone/` 目录（以 MIT 许可随附），使用公共 npm 源即可直接安装，不再依赖私有制品库。
 
 ## 生产构建
 

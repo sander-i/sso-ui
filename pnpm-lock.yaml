@@ -12,23 +12,23 @@ importers:
         specifier: ^2.3.2
         version: 2.3.2(vue@3.5.43(typescript@5.9.3))
       '@keystone/adapter-element':
-        specifier: ^0.3.3
-        version: 0.3.3(element-plus@2.14.7(vue@3.5.43(typescript@5.9.3)))
+        specifier: file:vendor/keystone/adapter-element
+        version: file:vendor/keystone/adapter-element(element-plus@2.14.7(vue@3.5.43(typescript@5.9.3)))
       '@keystone/preset-tailwind':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: file:vendor/keystone/preset-tailwind
+        version: file:vendor/keystone/preset-tailwind
       '@keystone/runtime-core':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: file:vendor/keystone/runtime-core
+        version: file:vendor/keystone/runtime-core
       '@keystone/runtime-web':
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: file:vendor/keystone/runtime-web
+        version: file:vendor/keystone/runtime-web
       '@keystone/skins':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: file:vendor/keystone/skins
+        version: file:vendor/keystone/skins
       '@keystone/tokens':
-        specifier: ^0.2.1
-        version: 0.2.1
+        specifier: file:vendor/keystone/tokens
+        version: file:vendor/keystone/tokens
       axios:
         specifier: ^1.7.2
         version: 1.20.0(debug@4.4.3)
@@ -288,25 +288,25 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@keystone/adapter-element@0.3.3':
-    resolution: {integrity: sha512-7RrQYxUPLpuP+0nMJZtbCbSXm0yfGKAEsIDOKL2d3uDSz+PxdS7uRdDlmBNWgGI+OJWj2G9Q5OEMp3GhDrBb3w==}
+  '@keystone/adapter-element@file:vendor/keystone/adapter-element':
+    resolution: {directory: vendor/keystone/adapter-element, type: directory}
     peerDependencies:
       element-plus: '>=2.7.0 <3'
 
-  '@keystone/preset-tailwind@0.1.0':
-    resolution: {integrity: sha512-ORh3PBaLJzfuoz0Cq/L0Ex+je/lKFJiBE8thmrdIH/KEbf8PBj/8QCUkyEEzt0ROxbKJzXYFbrU7sE2yGbohkg==}
+  '@keystone/preset-tailwind@file:vendor/keystone/preset-tailwind':
+    resolution: {directory: vendor/keystone/preset-tailwind, type: directory}
 
-  '@keystone/runtime-core@0.2.0':
-    resolution: {integrity: sha512-8sW8ew/tG63hr7yqJuCwR1azEMeLnVtl2MqF7k9gUncHPWu+tsK/PhzZ8T93BsmYOFvXrVmn0Vhb1B2sLZCrhg==}
+  '@keystone/runtime-core@file:vendor/keystone/runtime-core':
+    resolution: {directory: vendor/keystone/runtime-core, type: directory}
 
-  '@keystone/runtime-web@0.4.0':
-    resolution: {integrity: sha512-VKCDNxlaVIsDM/nc1UiIXRxHBzVMsEXdpwXhpXmSmjdcv6anOGuY1KyN/QPNAOnDbYleBhMkYFhLVVJ+Kxlq6g==}
+  '@keystone/runtime-web@file:vendor/keystone/runtime-web':
+    resolution: {directory: vendor/keystone/runtime-web, type: directory}
 
-  '@keystone/skins@0.1.0':
-    resolution: {integrity: sha512-YESpAzgJQOmZgk00hJkqDcQ9Z/w+V485Fw6EL0MvPAn82ikikaY+6bXuzGklbTwEKRTXJ2x7DewY5wo5wvt3Lg==}
+  '@keystone/skins@file:vendor/keystone/skins':
+    resolution: {directory: vendor/keystone/skins, type: directory}
 
-  '@keystone/tokens@0.2.1':
-    resolution: {integrity: sha512-wRKP7kDPp7MALU2Eqo5C1t0sj9ccCKe96FRZopRY9moACuRSfi0bhYwseSJDmuuGkSvT4Ka7iOw7WNhL9WdRHA==}
+  '@keystone/tokens@file:vendor/keystone/tokens':
+    resolution: {directory: vendor/keystone/tokens, type: directory}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -1331,21 +1331,21 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@keystone/adapter-element@0.3.3(element-plus@2.14.7(vue@3.5.43(typescript@5.9.3)))':
+  '@keystone/adapter-element@file:vendor/keystone/adapter-element(element-plus@2.14.7(vue@3.5.43(typescript@5.9.3)))':
     dependencies:
       element-plus: 2.14.7(vue@3.5.43(typescript@5.9.3))
 
-  '@keystone/preset-tailwind@0.1.0': {}
+  '@keystone/preset-tailwind@file:vendor/keystone/preset-tailwind': {}
 
-  '@keystone/runtime-core@0.2.0': {}
+  '@keystone/runtime-core@file:vendor/keystone/runtime-core': {}
 
-  '@keystone/runtime-web@0.4.0':
+  '@keystone/runtime-web@file:vendor/keystone/runtime-web':
     dependencies:
-      '@keystone/runtime-core': 0.2.0
+      '@keystone/runtime-core': file:vendor/keystone/runtime-core
 
-  '@keystone/skins@0.1.0': {}
+  '@keystone/skins@file:vendor/keystone/skins': {}
 
-  '@keystone/tokens@0.2.1': {}
+  '@keystone/tokens@file:vendor/keystone/tokens': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

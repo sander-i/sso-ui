@@ -1,0 +1,21 @@
+{
+  "name": "@keystone/runtime-web",
+  "version": "0.4.0",
+  "description": "Keystone 桌面端 apply 层：防闪脚本 + applyTheme() 调用点 + Resolved→DOM 写入",
+  "type": "module",
+  "files": [
+    "src/index.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@keystone/runtime-core": "file:../runtime-core"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@keystone/adapter-element",
+  "version": "0.3.3",
+  "description": "Keystone -> Element Plus 变量桥（桌面端 L1 适配器）",
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./element-bridge.css": "./src/element-bridge.css",
+    "./src/element-bridge.css": "./src/element-bridge.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "element-plus": ">=2.7.0 <3"
+  },
+  "license": "MIT"
+}

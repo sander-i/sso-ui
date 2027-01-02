@@ -1,0 +1,237 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 sander */
+/* ------------------------------------------------------------------
+ * @keystone/adapter-element —— Element Plus 变量桥
+ *
+ * 职责：把 Keystone 语义令牌映射到 Element Plus 的 CSS 变量。
+ * EP 的样式没有 @layer，优先级高于 Tailwind utilities；
+ * 因此只通过 CSS 变量定制 EP，工具类不要直接覆盖 .el-* 内部结构。
+ *
+ * 分层约束（docs/01-design.md §6.4）：
+ * 本包只服务桌面端（L1 桌面适配器），允许使用 color-mix() 生成派生色
+ * （EP light-3 / light-5 / light-7 / light-8 / light-9 / dark-2）。
+ * 禁止把这里的做法下沉到 L0 令牌、L2 组件或 uni-app 端。
+ *
+ * 旧变量映射（--sso-* -> --ds-*）：
+ *   --sso-accent        -> --ds-color-accent
+ *   --sso-surface-solid -> --ds-color-surface
+ *   --sso-bg            -> --ds-color-bg
+ *   --sso-text          -> --ds-color-text
+ *   --sso-text-muted    -> --ds-color-text-muted
+ *   --sso-border        -> --ds-color-border
+ *   --sso-radius-sm     -> --ds-radius-sm
+ *   --sso-font-sans     -> --ds-font-sans
+ *   --sso-shadow-1      -> --ds-shadow-sm
+ *   --sso-shadow-2      -> --ds-shadow-md
+ *
+ * 只使用 EP 2.x 稳定核心变量，边缘变量不碰（2.7 / 2.9 / 2.11 跨版本兼容）。
+ *
+ * 派生档一律与 `--ds-color-surface` / `--ds-color-bg` 混合，**不写死 `#fff` / `#000`**：
+ * 写死白或黑，暗色主题下 light-8 / light-9 仍是浅色块（卡片、斑马纹、图标底色发白）。
+ * 与 surface 混合时，亮色主题得到更浅的档位，暗色主题自动得到更深的档位。
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* ---------- 主色 ---------- */
+  --el-color-primary: var(--ds-color-accent);
+  --el-color-primary-light-3: color-mix(in srgb, var(--ds-color-accent) 70%, var(--ds-color-surface));
+  --el-color-primary-light-5: color-mix(in srgb, var(--ds-color-accent) 50%, var(--ds-color-surface));
+  --el-color-primary-light-7: color-mix(in srgb, var(--ds-color-accent) 30%, var(--ds-color-surface));
+  --el-color-primary-light-8: color-mix(in srgb, var(--ds-color-accent) 20%, var(--ds-color-surface));
+  --el-color-primary-light-9: color-mix(in srgb, var(--ds-color-accent) 10%, var(--ds-color-surface));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--ds-color-accent) 80%, var(--ds-color-bg));
+
+  /* ---------- 语义色（success / warning / danger / info） ---------- */
+  --el-color-success: var(--ds-color-success);
+  --el-color-success-light-3: color-mix(in srgb, var(--ds-color-success) 70%, var(--ds-color-surface));
+  --el-color-success-light-5: color-mix(in srgb, var(--ds-color-success) 50%, var(--ds-color-surface));
+  --el-color-success-light-7: color-mix(in srgb, var(--ds-color-success) 30%, var(--ds-color-surface));
+  --el-color-success-light-8: color-mix(in srgb, var(--ds-color-success) 20%, var(--ds-color-surface));
+  --el-color-success-light-9: color-mix(in srgb, var(--ds-color-success) 10%, var(--ds-color-surface));
+  --el-color-success-dark-2: color-mix(in srgb, var(--ds-color-success) 80%, var(--ds-color-bg));
+
+  --el-color-warning: var(--ds-color-warning);
+  --el-color-warning-light-3: color-mix(in srgb, var(--ds-color-warning) 70%, var(--ds-color-surface));
+  --el-color-warning-light-5: color-mix(in srgb, var(--ds-color-warning) 50%, var(--ds-color-surface));
+  --el-color-warning-light-7: color-mix(in srgb, var(--ds-color-warning) 30%, var(--ds-color-surface));
+  --el-color-warning-light-8: color-mix(in srgb, var(--ds-color-warning) 20%, var(--ds-color-surface));
+  --el-color-warning-light-9: color-mix(in srgb, var(--ds-color-warning) 10%, var(--ds-color-surface));
+  --el-color-warning-dark-2: color-mix(in srgb, var(--ds-color-warning) 80%, var(--ds-color-bg));
+
+  --el-color-danger: var(--ds-color-danger);
+  --el-color-danger-light-3: color-mix(in srgb, var(--ds-color-danger) 70%, var(--ds-color-surface));
+  --el-color-danger-light-5: color-mix(in srgb, var(--ds-color-danger) 50%, var(--ds-color-surface));
+  --el-color-danger-light-7: color-mix(in srgb, var(--ds-color-danger) 30%, var(--ds-color-surface));
+  --el-color-danger-light-8: color-mix(in srgb, var(--ds-color-danger) 20%, var(--ds-color-surface));
+  --el-color-danger-light-9: color-mix(in srgb, var(--ds-color-danger) 10%, var(--ds-color-surface));
+  --el-color-danger-dark-2: color-mix(in srgb, var(--ds-color-danger) 80%, var(--ds-color-bg));
+
+  --el-color-error: var(--ds-color-danger);
+  --el-color-error-light-3: color-mix(in srgb, var(--ds-color-danger) 70%, var(--ds-color-surface));
+  --el-color-error-light-5: color-mix(in srgb, var(--ds-color-danger) 50%, var(--ds-color-surface));
+  --el-color-error-light-8: color-mix(in srgb, var(--ds-color-danger) 20%, var(--ds-color-surface));
+  --el-color-error-light-9: color-mix(in srgb, var(--ds-color-danger) 10%, var(--ds-color-surface));
+  --el-color-error-dark-2: color-mix(in srgb, var(--ds-color-danger) 80%, var(--ds-color-bg));
+
+  --el-color-info: var(--ds-color-info);
+  --el-color-info-light-3: color-mix(in srgb, var(--ds-color-info) 70%, var(--ds-color-surface));
+  --el-color-info-light-5: color-mix(in srgb, var(--ds-color-info) 50%, var(--ds-color-surface));
+  --el-color-info-light-7: color-mix(in srgb, var(--ds-color-info) 30%, var(--ds-color-surface));
+  --el-color-info-light-8: color-mix(in srgb, var(--ds-color-info) 20%, var(--ds-color-surface));
+  --el-color-info-light-9: color-mix(in srgb, var(--ds-color-info) 10%, var(--ds-color-surface));
+  --el-color-info-dark-2: color-mix(in srgb, var(--ds-color-info) 80%, var(--ds-color-bg));
+
+  /* ---------- 底色 ---------- */
+  --el-bg-color: var(--ds-color-surface);
+  --el-bg-color-page: var(--ds-color-bg);
+  --el-bg-color-overlay: var(--ds-color-surface-raised);
+
+  /* ---------- 填充档（自深到浅：darker > dark > fill > light > lighter > extra-light > blank） ---------- */
+  --el-fill-color-blank: var(--ds-color-surface);
+  --el-fill-color-extra-light: color-mix(in srgb, var(--ds-color-surface) 92%, var(--ds-color-surface-sunken));
+  --el-fill-color-lighter: color-mix(in srgb, var(--ds-color-surface) 78%, var(--ds-color-surface-sunken));
+  --el-fill-color-light: color-mix(in srgb, var(--ds-color-surface) 55%, var(--ds-color-surface-sunken));
+  --el-fill-color: var(--ds-color-surface-sunken);
+  --el-fill-color-dark: color-mix(in srgb, var(--ds-color-surface-sunken) 70%, var(--ds-color-bg));
+  --el-fill-color-darker: color-mix(in srgb, var(--ds-color-surface-sunken) 40%, var(--ds-color-bg));
+
+  /* ---------- 文字 ---------- */
+  --el-text-color-primary: var(--ds-color-text);
+  --el-text-color-regular: var(--ds-color-text-muted);
+  --el-text-color-secondary: var(--ds-color-text-muted);
+  --el-text-color-placeholder: color-mix(in srgb, var(--ds-color-text-muted) 72%, transparent);
+  --el-text-color-disabled: var(--ds-color-text-subtle);
+
+  /* ---------- 边框 ---------- */
+  --el-border-color: var(--ds-color-border);
+  --el-border-color-light: var(--ds-color-border);
+  --el-border-color-lighter: var(--ds-color-border);
+  --el-border-color-extra-light: var(--ds-color-border);
+  --el-border-color-dark: color-mix(in srgb, var(--ds-color-text) 20%, transparent);
+  --el-border-color-darker: color-mix(in srgb, var(--ds-color-text) 30%, transparent);
+  --el-border-color-hover: color-mix(in srgb, var(--ds-color-text) 28%, transparent);
+  --el-border-radius-base: var(--ds-radius-sm);
+  --el-border-radius-small: var(--ds-radius-sm);
+  --el-border-radius-round: 999px;
+
+  /* ---------- 表格 ---------- */
+  --el-table-bg-color: var(--ds-color-surface);
+  --el-table-tr-bg-color: var(--ds-color-surface);
+  --el-table-header-bg-color: var(--ds-color-surface-sunken);
+  --el-table-header-text-color: var(--ds-color-text-muted);
+  --el-table-text-color: var(--ds-color-text);
+  --el-table-border-color: var(--ds-color-border);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--ds-color-accent) 8%, var(--ds-color-surface));
+  --el-table-current-row-bg-color: color-mix(in srgb, var(--ds-color-accent) 12%, var(--ds-color-surface));
+  /* ---------- 遮罩 ---------- */
+  --el-mask-color: color-mix(in srgb, var(--ds-color-surface) 90%, transparent);
+  --el-mask-color-extra-light: color-mix(in srgb, var(--ds-color-surface) 30%, transparent);
+  --el-overlay-color: var(--ds-color-overlay);
+  --el-overlay-color-light: color-mix(in srgb, var(--ds-color-overlay) 80%, transparent);
+  --el-overlay-color-lighter: color-mix(in srgb, var(--ds-color-overlay) 60%, transparent);
+
+  /* ---------- 空状态插图的变量在 .el-empty 元素上单独声明（见下方块） ---------- */
+  --el-svg-monochrome-grey: var(--ds-color-text-subtle);
+
+  /* ---------- 其它 ---------- */
+  --el-disabled-bg-color: var(--el-fill-color-light);
+  --el-disabled-text-color: var(--ds-color-text-subtle);
+  --el-disabled-border-color: var(--ds-color-border);
+  --el-font-family: var(--ds-font-sans);
+  --el-box-shadow: var(--ds-shadow-sm);
+  --el-box-shadow-light: var(--ds-shadow-sm);
+  --el-box-shadow-dark: var(--ds-shadow-md);
+}
+
+/* 空状态插画。EP 把 --el-empty-fill-color-0..9 重新声明在 `.el-empty` 元素上，
+ * 只写 :root 会被组件样式覆盖（组件样式由 unplugin 按需注入，晚于本文件）。
+ * 插画默认写死浅灰白，暗色主题下整块发白；这里压到 surface ↔ surface-sunken 的明暗阶。
+ * `:root .el-empty` 提高一级特异性，不依赖加载顺序。 */
+:root .el-empty {
+  --el-empty-fill-color-0: var(--ds-color-surface);
+  --el-empty-fill-color-1: color-mix(in srgb, var(--ds-color-surface) 94%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-2: color-mix(in srgb, var(--ds-color-surface) 88%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-3: color-mix(in srgb, var(--ds-color-surface) 82%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-4: color-mix(in srgb, var(--ds-color-surface) 72%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-5: color-mix(in srgb, var(--ds-color-surface) 62%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-6: color-mix(in srgb, var(--ds-color-surface) 52%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-7: color-mix(in srgb, var(--ds-color-surface) 42%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-8: color-mix(in srgb, var(--ds-color-surface) 30%, var(--ds-color-surface-sunken));
+  --el-empty-fill-color-9: var(--ds-color-surface-sunken);
+}
+
+/* 实心按钮文字色。
+ * EP 对 type 按钮写死 `--el-button-text-color: var(--el-color-white)`，
+ * 且按需样式晚于本文件注入；`.el-button.el-button--x` 提高一级特异性避免被覆盖。
+ * 暗色下 accent #4d8dff 配白字只有 3.2:1（WCAG AA 需 4.5）；
+ * 改用 text-inverse：亮色主题 #fff，暗色主题 #0b1220，自动跟随。
+ *
+ * `:not(.is-link):not(.is-text):not(.is-plain)` 必须保留：
+ * link / text 是文字按钮，EP 用主色画字，若被本条覆盖就变成「深色字压深色底」（对比度 1.2:1）。 */
+.el-button.el-button--primary:not(.is-link):not(.is-text):not(.is-plain),
+.el-button.el-button--success:not(.is-link):not(.is-text):not(.is-plain),
+.el-button.el-button--warning:not(.is-link):not(.is-text):not(.is-plain),
+.el-button.el-button--danger:not(.is-link):not(.is-text):not(.is-plain),
+.el-button.el-button--info:not(.is-link):not(.is-text):not(.is-plain) {
+  --el-button-text-color: var(--ds-color-text-inverse);
+  --el-button-hover-text-color: var(--ds-color-text-inverse);
+  --el-button-active-text-color: var(--ds-color-text-inverse);
+}
+
+/* 禁用态：EP 只降透明度、不改文字色，于是「白字 + 半透明彩色底」在浅色页上
+ * 对比度跌到 1:1（批量启用/禁用按钮肉眼几乎看不见）。禁用态改用中性色对，
+ * 不靠透明度表达禁用。link 按钮的禁用态由 EP 自己的 --el-text-color-disabled 处理。 */
+.el-button.el-button--primary.is-disabled:not(.is-link):not(.is-text),
+.el-button.el-button--success.is-disabled:not(.is-link):not(.is-text),
+.el-button.el-button--warning.is-disabled:not(.is-link):not(.is-text),
+.el-button.el-button--danger.is-disabled:not(.is-link):not(.is-text),
+.el-button.el-button--info.is-disabled:not(.is-link):not(.is-text) {
+  --el-button-disabled-text-color: var(--ds-color-text-subtle);
+  --el-button-disabled-bg-color: var(--ds-color-surface-sunken);
+  --el-button-disabled-border-color: var(--ds-color-border);
+  color: var(--ds-color-text-subtle);
+  background-color: var(--ds-color-surface-sunken);
+  border-color: var(--ds-color-border);
+  opacity: 1;
+}
+
+/* 表格变量在 EP 里声明在 `.el-table` 元素上（不是 :root），组件级声明会盖掉本文件的
+ * :root 映射 —— 实测表头 `--el-table-header-bg-color` 回落到 `--el-fill-color-blank`
+ * 即 surface，表头与卡片同色、失去层级。用 `.el-table.el-table` 提高特异性重新绑定。 */
+.el-table.el-table {
+  --el-table-bg-color: var(--ds-color-surface);
+  --el-table-tr-bg-color: var(--ds-color-surface);
+  --el-table-header-bg-color: var(--ds-color-surface-sunken);
+  --el-table-header-text-color: var(--ds-color-text-muted);
+  --el-table-text-color: var(--ds-color-text);
+  --el-table-border-color: var(--ds-color-border);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--ds-color-accent) 8%, var(--ds-color-surface));
+  --el-table-current-row-bg-color: color-mix(in srgb, var(--ds-color-accent) 12%, var(--ds-color-surface));
+}
+
+/* EP 卡片的底色走 --el-card-bg-color（默认继承 fill-color-blank），
+ * 这里只补边框与文字色。**不要再写 background-color: transparent**——
+ * 那会让卡片在任何主题下都透明，露出页面底色，与实色侧栏割裂。 */
+.el-card {
+  border-color: var(--ds-color-border);
+  color: var(--ds-color-text);
+}
+
+/* 根容器兜底底色。EP 只给具名容器上色，html/body 默认透明 → 浏览器白底，
+ * 暗色主题下顶栏、页面留白都会是白的。已自设同值的仓（如 sso-ui）覆盖后值相同。
+ * 字体统一走令牌，避免各仓私有 Avenir 栈与 EP 的 Inter 栈混排。 */
+html,
+body {
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-sans);
+}
+
+.el-input__wrapper {
+  background-color: color-mix(in srgb, var(--ds-color-surface) 72%, transparent);
+  box-shadow: 0 0 0 1px var(--ds-color-border) inset;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--ds-color-accent) inset;
+}

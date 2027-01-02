@@ -1,0 +1,389 @@
+/* ------------------------------------------------------------------
+ * 由 skins.json + tokens.json 生成，请勿手改。
+ * 生成命令：pnpm --filter @keystone/skins build
+ * 版本：0.1.0
+ * ------------------------------------------------------------------ */
+
+/* 皮肤：国庆 · 浅色（web） */
+[data-skin="national-day"][data-theme="light"] {
+  --ds-color-bg: #fff6f2;
+  --ds-color-bg-subtle: #ffeee7;
+  --ds-color-surface: #fffaf6;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #fdf0ea;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(200,60,40,.20);
+  --ds-color-border-strong: rgba(216,74,48,.48);
+  --ds-color-divider: rgba(200,60,40,.10);
+  --ds-color-text: #3b1d16;
+  --ds-color-text-muted: #7a4a3d;
+  --ds-color-text-subtle: #a3766a;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #d84a30;
+  --ds-color-accent-hover: #b93b24;
+  --ds-color-accent-soft: rgba(216,74,48,.12);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(216,74,48,.30);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：国庆 · 深色（web） */
+[data-skin="national-day"][data-theme="dark"] {
+  --ds-color-bg: #1a0a08;
+  --ds-color-bg-subtle: #1f080d;
+  --ds-color-surface: #2e0e0a;
+  --ds-color-surface-raised: #351116;
+  --ds-color-surface-sunken: #120508;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(255,190,90,.22);
+  --ds-color-border-strong: rgba(255,200,110,.52);
+  --ds-color-divider: rgba(255,190,90,.10);
+  --ds-color-text: #ffe9dc;
+  --ds-color-text-muted: #d9a893;
+  --ds-color-text-subtle: #bd8471;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #ff6b4a;
+  --ds-color-accent-hover: #ff8a6f;
+  --ds-color-accent-soft: rgba(255,107,74,.16);
+  --ds-color-accent-contrast: #17060a;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(255,107,74,.36);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}
+
+/* 皮肤：国庆 · 浅色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-national-day.ds-light {
+  --ds-color-bg: #fff6f2;
+  --ds-color-bg-subtle: #ffeee7;
+  --ds-color-surface: #fffaf6;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #fdf0ea;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(200,60,40,.20);
+  --ds-color-border-strong: rgba(216,74,48,.48);
+  --ds-color-divider: rgba(200,60,40,.10);
+  --ds-color-text: #3b1d16;
+  --ds-color-text-muted: #7a4a3d;
+  --ds-color-text-subtle: #a3766a;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #d84a30;
+  --ds-color-accent-hover: #b93b24;
+  --ds-color-accent-soft: rgba(216,74,48,.12);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(216,74,48,.30);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：国庆 · 深色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-national-day.ds-dark {
+  --ds-color-bg: #1a0a08;
+  --ds-color-bg-subtle: #1f080d;
+  --ds-color-surface: #2e0e0a;
+  --ds-color-surface-raised: #351116;
+  --ds-color-surface-sunken: #120508;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(255,190,90,.22);
+  --ds-color-border-strong: rgba(255,200,110,.52);
+  --ds-color-divider: rgba(255,190,90,.10);
+  --ds-color-text: #ffe9dc;
+  --ds-color-text-muted: #d9a893;
+  --ds-color-text-subtle: #bd8471;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #ff6b4a;
+  --ds-color-accent-hover: #ff8a6f;
+  --ds-color-accent-soft: rgba(255,107,74,.16);
+  --ds-color-accent-contrast: #17060a;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(255,107,74,.36);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}
+
+/* 皮肤：中秋 · 浅色（web） */
+[data-skin="mid-autumn"][data-theme="light"] {
+  --ds-color-bg: #fdf8ee;
+  --ds-color-bg-subtle: #f8f0dd;
+  --ds-color-surface: #fffcf4;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #f6efdf;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(150,110,30,.20);
+  --ds-color-border-strong: rgba(176,132,42,.46);
+  --ds-color-divider: rgba(150,110,30,.10);
+  --ds-color-text: #33280f;
+  --ds-color-text-muted: #6f5c33;
+  --ds-color-text-subtle: #9a875c;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #b0842a;
+  --ds-color-accent-hover: #9a7220;
+  --ds-color-accent-soft: rgba(176,132,42,.14);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(176,132,42,.30);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：中秋 · 深色（web） */
+[data-skin="mid-autumn"][data-theme="dark"] {
+  --ds-color-bg: #0a1024;
+  --ds-color-bg-subtle: #0e1630;
+  --ds-color-surface: #121a34;
+  --ds-color-surface-raised: #182241;
+  --ds-color-surface-sunken: #080d1c;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(190,205,255,.20);
+  --ds-color-border-strong: rgba(214,226,255,.46);
+  --ds-color-divider: rgba(190,205,255,.09);
+  --ds-color-text: #eef2ff;
+  --ds-color-text-muted: #b4c0e0;
+  --ds-color-text-subtle: #8b98bb;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #c9d8ff;
+  --ds-color-accent-hover: #dfe8ff;
+  --ds-color-accent-soft: rgba(201,216,255,.16);
+  --ds-color-accent-contrast: #0a1024;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(201,216,255,.34);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}
+
+/* 皮肤：中秋 · 浅色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-mid-autumn.ds-light {
+  --ds-color-bg: #fdf8ee;
+  --ds-color-bg-subtle: #f8f0dd;
+  --ds-color-surface: #fffcf4;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #f6efdf;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(150,110,30,.20);
+  --ds-color-border-strong: rgba(176,132,42,.46);
+  --ds-color-divider: rgba(150,110,30,.10);
+  --ds-color-text: #33280f;
+  --ds-color-text-muted: #6f5c33;
+  --ds-color-text-subtle: #9a875c;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #b0842a;
+  --ds-color-accent-hover: #9a7220;
+  --ds-color-accent-soft: rgba(176,132,42,.14);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(176,132,42,.30);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：中秋 · 深色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-mid-autumn.ds-dark {
+  --ds-color-bg: #0a1024;
+  --ds-color-bg-subtle: #0e1630;
+  --ds-color-surface: #121a34;
+  --ds-color-surface-raised: #182241;
+  --ds-color-surface-sunken: #080d1c;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(190,205,255,.20);
+  --ds-color-border-strong: rgba(214,226,255,.46);
+  --ds-color-divider: rgba(190,205,255,.09);
+  --ds-color-text: #eef2ff;
+  --ds-color-text-muted: #b4c0e0;
+  --ds-color-text-subtle: #8b98bb;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #c9d8ff;
+  --ds-color-accent-hover: #dfe8ff;
+  --ds-color-accent-soft: rgba(201,216,255,.16);
+  --ds-color-accent-contrast: #0a1024;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(201,216,255,.34);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}
+
+/* 皮肤：春节 · 浅色（web） */
+[data-skin="spring-festival"][data-theme="light"] {
+  --ds-color-bg: #fff4f0;
+  --ds-color-bg-subtle: #fdeee6;
+  --ds-color-surface: #fff8f4;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #fdf2ec;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(196,40,30,.22);
+  --ds-color-border-strong: rgba(212,50,36,.50);
+  --ds-color-divider: rgba(196,40,30,.09);
+  --ds-color-text: #3a120d;
+  --ds-color-text-muted: #7d3a30;
+  --ds-color-text-subtle: #a87364;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #c8321e;
+  --ds-color-accent-hover: #a82816;
+  --ds-color-accent-soft: rgba(200,50,30,.12);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(200,50,30,.32);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：春节 · 深色（web） */
+[data-skin="spring-festival"][data-theme="dark"] {
+  --ds-color-bg: #17060a;
+  --ds-color-bg-subtle: #200907;
+  --ds-color-surface: #2c0c12;
+  --ds-color-surface-raised: #35130f;
+  --ds-color-surface-sunken: #120404;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(255,160,130,.22);
+  --ds-color-border-strong: rgba(255,179,160,.50);
+  --ds-color-divider: rgba(255,160,130,.10);
+  --ds-color-text: #ffe7e0;
+  --ds-color-text-muted: #dba79c;
+  --ds-color-text-subtle: #bf8570;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #ffb3a0;
+  --ds-color-accent-hover: #ffc9bb;
+  --ds-color-accent-soft: rgba(255,179,160,.16);
+  --ds-color-accent-contrast: #17060a;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(255,179,160,.34);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}
+
+/* 皮肤：春节 · 浅色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-spring-festival.ds-light {
+  --ds-color-bg: #fff4f0;
+  --ds-color-bg-subtle: #fdeee6;
+  --ds-color-surface: #fff8f4;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-sunken: #fdf2ec;
+  --ds-color-overlay: rgba(15,32,53,.42);
+  --ds-color-border: rgba(196,40,30,.22);
+  --ds-color-border-strong: rgba(212,50,36,.50);
+  --ds-color-divider: rgba(196,40,30,.09);
+  --ds-color-text: #3a120d;
+  --ds-color-text-muted: #7d3a30;
+  --ds-color-text-subtle: #a87364;
+  --ds-color-text-inverse: #ffffff;
+  --ds-color-accent: #c8321e;
+  --ds-color-accent-hover: #a82816;
+  --ds-color-accent-soft: rgba(200,50,30,.12);
+  --ds-color-accent-contrast: #ffffff;
+  --ds-color-success: #12855a;
+  --ds-color-success-soft: rgba(18,133,90,.12);
+  --ds-color-warning: #b26a00;
+  --ds-color-warning-soft: rgba(178,106,0,.12);
+  --ds-color-danger: #c22d3e;
+  --ds-color-danger-soft: rgba(194,45,62,.12);
+  --ds-color-info: #0e7f9f;
+  --ds-color-ring: rgba(200,50,30,.32);
+  --ds-shadow-sm: 0 1px 2px rgba(15,45,90,.06), 0 1px 3px rgba(15,45,90,.08);
+  --ds-shadow-md: 0 4px 12px rgba(15,45,90,.10), 0 2px 4px rgba(15,45,90,.06);
+  --ds-shadow-lg: 0 12px 32px rgba(15,45,90,.14), 0 4px 8px rgba(15,45,90,.08);
+}
+
+/* 皮肤：春节 · 深色（uni 根容器，特异性 0,3,0 > page） */
+.ds-root.ds-skin-spring-festival.ds-dark {
+  --ds-color-bg: #17060a;
+  --ds-color-bg-subtle: #200907;
+  --ds-color-surface: #2c0c12;
+  --ds-color-surface-raised: #35130f;
+  --ds-color-surface-sunken: #120404;
+  --ds-color-overlay: rgba(0,0,0,.55);
+  --ds-color-border: rgba(255,160,130,.22);
+  --ds-color-border-strong: rgba(255,179,160,.50);
+  --ds-color-divider: rgba(255,160,130,.10);
+  --ds-color-text: #ffe7e0;
+  --ds-color-text-muted: #dba79c;
+  --ds-color-text-subtle: #bf8570;
+  --ds-color-text-inverse: #06101f;
+  --ds-color-accent: #ffb3a0;
+  --ds-color-accent-hover: #ffc9bb;
+  --ds-color-accent-soft: rgba(255,179,160,.16);
+  --ds-color-accent-contrast: #17060a;
+  --ds-color-success: #35c48a;
+  --ds-color-success-soft: rgba(53,196,138,.14);
+  --ds-color-warning: #e0a33e;
+  --ds-color-warning-soft: rgba(224,163,62,.14);
+  --ds-color-danger: #ff6b7a;
+  --ds-color-danger-soft: rgba(255,107,122,.14);
+  --ds-color-info: #4dd0e1;
+  --ds-color-ring: rgba(255,179,160,.34);
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.40);
+  --ds-shadow-md: 0 6px 18px rgba(0,0,0,.42);
+  --ds-shadow-lg: 0 16px 40px rgba(0,0,0,.50);
+}

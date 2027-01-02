@@ -1,0 +1,44 @@
+/*!
+ * @keystone/preset-tailwind
+ * 由 packages/tokens/tokens.json 自动生成，请勿手改。
+ * 生成命令：node packages/preset-tailwind/src/build.mjs
+ * 令牌版本：0.1.0
+ *
+ * 引入顺序：必须先引入 Tailwind，再引入本文件。
+ *
+ * 本块使用 inline 模式：每条值在运行期仍然是 var() 引用，
+ * 会随 [data-theme] / [data-skin] 变化；不要改成静态字面值。
+
+ * 内容：spacing / radius / text 三套刻度。⚠️ 会接管 Tailwind 默认标尺：
+ *   --spacing-8 从 32px 变 64px，--text-sm 从 .875rem 变 .8125rem。
+ * 引入前必须先核对该仓的 p-* / m-* / gap-* / text-* 类名，否则布局位移。
+ *   @import "tailwindcss";
+ *   @import "@keystone/preset-tailwind/theme.css";
+ *   @import "@keystone/preset-tailwind/theme-scale.css";   ← 显式 opt-in */
+@theme inline {
+  /* spacing（来自 shared 的 space.*） */
+  --spacing-1: var(--ds-space-1);
+  --spacing-2: var(--ds-space-2);
+  --spacing-3: var(--ds-space-3);
+  --spacing-4: var(--ds-space-4);
+  --spacing-5: var(--ds-space-5);
+  --spacing-6: var(--ds-space-6);
+  --spacing-7: var(--ds-space-7);
+  --spacing-8: var(--ds-space-8);
+
+  /* radius（来自 shared 的 radius.*） */
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+
+  /* text（来自 shared 的 text.*） */
+  --text-xs: var(--ds-text-xs);
+  --text-sm: var(--ds-text-sm);
+  --text-base: var(--ds-text-base);
+  --text-lg: var(--ds-text-lg);
+  --text-xl: var(--ds-text-xl);
+  --text-2xl: var(--ds-text-2xl);
+  --text-3xl: var(--ds-text-3xl);
+}

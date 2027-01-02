@@ -1,0 +1,25 @@
+{
+  "name": "@keystone/tokens",
+  "version": "0.2.1",
+  "description": "Keystone 设计令牌唯一真源：tokens.json -> tokens.css / tokens.scss / tokens.ts",
+  "type": "module",
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.ts",
+      "default": "./dist/tokens.ts"
+    },
+    "./tokens.json": "./tokens.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.scss": "./dist/tokens.scss",
+    "./tokens.ts": "./dist/tokens.ts",
+    "./dist/tokens.css": "./dist/tokens.css",
+    "./dist/tokens.scss": "./dist/tokens.scss",
+    "./dist/tokens.ts": "./dist/tokens.ts",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT"
+}

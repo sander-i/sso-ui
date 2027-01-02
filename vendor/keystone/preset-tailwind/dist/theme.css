@@ -1,0 +1,46 @@
+/*!
+ * @keystone/preset-tailwind
+ * 由 packages/tokens/tokens.json 自动生成，请勿手改。
+ * 生成命令：node packages/preset-tailwind/src/build.mjs
+ * 令牌版本：0.1.0
+ *
+ * 引入顺序：必须先引入 Tailwind，再引入本文件。
+ *
+ * 本块使用 inline 模式：每条值在运行期仍然是 var() 引用，
+ * 会随 [data-theme] / [data-skin] 变化；不要改成静态字面值。
+
+ * 内容：颜色 + 字体族。对布局零影响，推荐默认引入。
+ *   @import "tailwindcss";
+ *   @import "@keystone/preset-tailwind/theme.css"; */
+@theme inline {
+  /* color（来自 base.light 的 color.*） */
+  --color-bg: var(--ds-color-bg);
+  --color-bg-subtle: var(--ds-color-bg-subtle);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-raised: var(--ds-color-surface-raised);
+  --color-surface-sunken: var(--ds-color-surface-sunken);
+  --color-overlay: var(--ds-color-overlay);
+  --color-border: var(--ds-color-border);
+  --color-border-strong: var(--ds-color-border-strong);
+  --color-divider: var(--ds-color-divider);
+  --color-text: var(--ds-color-text);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-text-subtle: var(--ds-color-text-subtle);
+  --color-text-inverse: var(--ds-color-text-inverse);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-hover: var(--ds-color-accent-hover);
+  --color-accent-soft: var(--ds-color-accent-soft);
+  --color-accent-contrast: var(--ds-color-accent-contrast);
+  --color-success: var(--ds-color-success);
+  --color-success-soft: var(--ds-color-success-soft);
+  --color-warning: var(--ds-color-warning);
+  --color-warning-soft: var(--ds-color-warning-soft);
+  --color-danger: var(--ds-color-danger);
+  --color-danger-soft: var(--ds-color-danger-soft);
+  --color-info: var(--ds-color-info);
+  --color-ring: var(--ds-color-ring);
+
+  /* font（仅 sans / mono） */
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+}
