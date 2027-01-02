@@ -52,7 +52,7 @@
     "@keystone/runtime-web": "file:vendor/keystone/runtime-web",
     "@keystone/skins": "file:vendor/keystone/skins",
     "@keystone/tokens": "file:vendor/keystone/tokens",
-    "axios": "^1.7.2",
+    "axios": "^1.22.0",
     "chinese-days": "1.5.9",
     "dayjs": "^1.11.23",
     "echarts": "^5.6.0",
